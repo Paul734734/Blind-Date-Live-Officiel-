@@ -81,17 +81,24 @@ export function createServices(pool: pg.Pool, clock: Clock) {
     if (n < new Date(d.opens_at)) throw new HttpError(403, 'Pas encore ouvert')
     if (n >= new Date(d.closes_at)) throw new HttpError(410, 'Fenêtre expirée')
   }
-  async function questionsFor(c: pg.Pool | pg.PoolClient, gameId: number, withKey: boolean) {
+  // Le client ne reçoit jamais answer_key ni la partie « private » (indices) de l'autre partenaire.
+  async function questionsFor(c: pg.Pool | pg.PoolClient, gameId: number, withKey: boolean, role?: 'A' | 'B') {
     const r = await c.query('SELECT id,payload,answer_key FROM game_questions WHERE game_id=$1 AND active ORDER BY id', [gameId])
-    return r.rows.map((q) => ({ id: String(q.id), payload: q.payload, ...(withKey ? { key: q.answer_key, meta: q.payload.meta } : {}) }))
+    return r.rows.map((q) => {
+      const ak = q.answer_key ?? {}
+      if (withKey) return { id: String(q.id), payload: q.payload, key: ak.key, meta: ak.meta ?? q.payload.meta }
+      const { private: priv, ...pub } = q.payload
+      return { id: String(q.id), payload: pub, ...(role && priv?.[role] ? { mine: priv[role] } : {}) }
+    })
   }
+  const roleOf = (duo: any, userId: number): 'A' | 'B' => (duo.owner_id === userId ? 'A' : 'B')
   async function startSession(userId: number, dayId: number, wager = 0) {
     const duo = await myDuo(userId)
     if (!duo || duo.status !== 'active') throw new HttpError(403, 'Duo actif requis')
     return tx(pool, async (c) => {
       const day = await getDay(c, dayId); assertOpen(day)
       const existing = (await c.query('SELECT * FROM game_sessions WHERE day_id=$1 AND user_id=$2', [dayId, userId])).rows[0]
-      if (existing) return { session: existing, questions: await questionsFor(c, day.game_id, false), resumed: true } // reprise sécurisée
+      if (existing) return { session: existing, questions: await questionsFor(c, day.game_id, false, roleOf(duo, userId)), resumed: true } // reprise sécurisée
       if (wager) {
         if (day.modifier !== 'double') throw new HttpError(400, 'Mise non autorisée ce jour')
         if (wager < 0 || wager > RULES.maxWager) throw new HttpError(400, 'Mise hors limites')
@@ -99,7 +106,7 @@ export function createServices(pool: pg.Pool, clock: Clock) {
         if (wager > bal) throw new HttpError(400, 'XP insuffisants')
       }
       const s = (await c.query('INSERT INTO game_sessions(day_id,duo_id,user_id,wager,started_at) VALUES($1,$2,$3,$4,$5) RETURNING *', [dayId, duo.id, userId, wager, clock.now()])).rows[0]
-      return { session: s, questions: await questionsFor(c, day.game_id, false), resumed: false }
+      return { session: s, questions: await questionsFor(c, day.game_id, false, roleOf(duo, userId)), resumed: false }
     })
   }
   async function saveAnswers(userId: number, sessionId: number, patch: any) {
@@ -109,7 +116,7 @@ export function createServices(pool: pg.Pool, clock: Clock) {
       if (s.status === 'submitted') throw new HttpError(409, 'Participation déjà validée')
       assertOpen(await getDay(c, s.day_id))
       const merged = { ...s.answers, self: { ...s.answers.self, ...patch.self }, guess: { ...s.answers.guess, ...patch.guess },
-        ...(patch.hints !== undefined ? { hints: patch.hints } : {}), ...(patch.attempts !== undefined ? { attempts: patch.attempts } : {}) }
+        ...(patch.validates !== undefined ? { validates: patch.validates } : {}) } // hints/attempts : gérés par le serveur uniquement
       await c.query('UPDATE game_sessions SET answers=$1 WHERE id=$2', [merged, sessionId])
       return merged
     })
@@ -125,6 +132,48 @@ export function createServices(pool: pg.Pool, clock: Clock) {
       if (n === 2) { await computeResult(c, day, s.duo_id); return { state: 'both', result: await resultFor(c, s.day_id, s.duo_id) } }
       return { state: 'one', result: null }
     })
+  }
+
+  // ---------- Enquête en duo : indices et tentatives pilotés par le serveur ----------
+  async function loadEnigma(c: pg.PoolClient, userId: number, sessionId: number) {
+    const s = (await c.query('SELECT * FROM game_sessions WHERE id=$1 AND user_id=$2 FOR UPDATE', [sessionId, userId])).rows[0]
+    if (!s) throw new HttpError(404, 'Session introuvable')
+    if (s.status === 'submitted') throw new HttpError(409, 'Participation déjà validée')
+    const day = await getDay(c, s.day_id); assertOpen(day)
+    const game = (await c.query('SELECT * FROM games WHERE id=$1', [day.game_id])).rows[0]
+    if (game.type !== 'enigma') throw new HttpError(400, 'Jeu incompatible')
+    const q = (await c.query('SELECT payload,answer_key FROM game_questions WHERE game_id=$1 AND active ORDER BY id LIMIT 1', [game.id])).rows[0]
+    const sess = (await c.query('SELECT id,answers FROM game_sessions WHERE day_id=$1 AND duo_id=$2 FOR UPDATE', [s.day_id, s.duo_id])).rows
+    return { s, q, sess, max: (field: string) => Math.max(0, ...sess.map((x: any) => x.answers[field] ?? 0)) }
+  }
+  async function requestHint(userId: number, sessionId: number) {
+    return tx(pool, async (c) => {
+      const { s, q, max } = await loadEnigma(c, userId, sessionId)
+      const hints: string[] = q.payload.private?.hints ?? [], n = max('hints')
+      if (n >= hints.length) throw new HttpError(409, 'Plus d’indice disponible')
+      await c.query('UPDATE game_sessions SET answers=$1 WHERE id=$2', [{ ...s.answers, hints: n + 1 }, s.id])
+      return { hints: hints.slice(0, n + 1), hintsUsed: n + 1 }
+    })
+  }
+  async function guessEnigma(userId: number, sessionId: number, answer: string) {
+    return tx(pool, async (c) => {
+      const { s, q, max } = await loadEnigma(c, userId, sessionId)
+      const maxAttempts = q.answer_key?.meta?.maxAttempts ?? 3, used = max('attempts')
+      if (used >= maxAttempts) throw new HttpError(409, 'Plus de tentative')
+      const correct = String(answer).trim().toLowerCase() === String(q.answer_key?.key).trim().toLowerCase()
+      const next = { ...s.answers, attempts: used + 1, ...(correct ? { self: { ...s.answers.self, answer } } : {}) }
+      await c.query('UPDATE game_sessions SET answers=$1 WHERE id=$2', [next, s.id])
+      return { correct, attemptsLeft: maxAttempts - (used + 1) }
+    })
+  }
+  // Le partenaire ne voit la soumission de l'autre qu'après avoir enregistré la sienne (jeux à validation).
+  async function partnerSubmission(userId: number, sessionId: number) {
+    const s = (await pool.query('SELECT * FROM game_sessions WHERE id=$1 AND user_id=$2', [sessionId, userId])).rows[0]
+    if (!s) throw new HttpError(404, 'Session introuvable')
+    const mine = s.answers.self?.text ?? s.answers.self?.done
+    if (!mine) throw new HttpError(403, 'Enregistre d’abord ta propre réponse')
+    const o = (await pool.query('SELECT answers FROM game_sessions WHERE day_id=$1 AND duo_id=$2 AND user_id<>$3', [s.day_id, s.duo_id, userId])).rows[0]
+    return o ? { text: o.answers.self?.text ?? null, done: o.answers.self?.done ?? null } : null
   }
   async function computeResult(c: pg.PoolClient, day: any, duoId: number) {
     const game = (await c.query('SELECT * FROM games WHERE id=$1', [day.game_id])).rows[0]
@@ -211,7 +260,7 @@ export function createServices(pool: pg.Pool, clock: Clock) {
     const d = await getDay(pool, dayId)
     return !!(await pool.query('SELECT 1 FROM weekly_freezes WHERE week_id=$1', [d.week_id])).rowCount
   }
-  return { register, login, userFromToken, logout, createDuo, joinDuo, confirmDuo, myDuo, publishDay, startSession, saveAnswers, submit, settleDay, xpBalance, freeDaily,
+  return { requestHint, guessEnigma, partnerSubmission, register, login, userFromToken, logout, createDuo, joinDuo, confirmDuo, myDuo, publishDay, startSession, saveAnswers, submit, settleDay, xpBalance, freeDaily,
     coupleRanking, individualRanking, freezeWeek, adminCorrect, weekIsFrozen, resultFor: (dayId: number, duoId: number) => resultFor(pool, dayId, duoId), audit: (a: number | null, act: string, d?: any) => audit(pool, a, act, d), xp: (duoId: number, delta: number, reason: string, key: string) => xp(pool, duoId, delta, reason, key) }
 }
 export type Services = ReturnType<typeof createServices>

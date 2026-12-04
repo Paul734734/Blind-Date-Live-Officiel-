@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext'
 import { CATALOG } from '../data/questions'
 import { container, item } from '../components/motion'
 import Button from '../components/ui/Button'
+import WeekProgram from '../components/WeekProgram'
 
 const CATS = ['Tous', ...Array.from(new Set(CATALOG.map((c) => c.cat)))]
 
@@ -17,6 +18,7 @@ export default function DiscoverView() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-extrabold">Découvrir</h1>
+      {cat === 'Tous' && !q && <WeekProgram />}
       <div className="flex gap-2 overflow-x-auto pb-1 scroll-hide">{CATS.map((c) => <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c} className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold ${cat === c ? 'bg-brand text-white' : 'bg-white text-brand'}`}>{c}</button>)}</div>
       <motion.div variants={container} initial="hidden" animate="show" key={cat + q} className="grid gap-3 sm:grid-cols-2">
         {list.map((c) => <motion.button variants={item} key={c.id} onClick={() => setOpen(c.id)} className="rounded-3xl bg-gradient-to-b from-[#f3e8ff] to-[#fae8ff] p-5 text-left shadow-card"><span className="text-xs font-bold text-brand">{c.cat}</span><b className="mt-1 block text-lg">{c.title}</b><span className="text-sm text-brand-ink/70">{c.desc}</span></motion.button>)}

@@ -1,0 +1,548 @@
+{
+ "timezone": "Africa/Douala (UTC+1)",
+ "opensAtLocal": "20:00",
+ "windowHours": 24,
+ "freezeLocal": "vendredi 21:00",
+ "modifiers": {
+  "classic": "Manche classique",
+  "reversed": "Mode inversé",
+  "double": "Quitte ou double",
+  "sudden": "Mort subite",
+  "ultimate": "Qualification ultime ×1,5"
+ },
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "Premiers regards",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "miroir-parfait",
+     "roundB": "question-du-coeur"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "contre-la-montre-inverse",
+     "roundB": "defi-du-jour"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "juste-budget",
+     "roundB": "vrai-faux-express"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "dilemme",
+     "roundB": "roue-action-verite"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "enquete-en-duo",
+     "roundB": "defi-complicite"
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "Culture 237",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "qui-l-a-dit",
+     "roundB": "chaine-humaine"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "jeunes-maries",
+     "roundB": "coffre-souvenirs"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "prix-juste-couple",
+     "roundB": "question-du-coeur"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "reflexes",
+     "roundB": "defi-du-jour"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "bluff-verite",
+     "roundB": "vrai-faux-express"
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "Sous pression",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "famille-en-or",
+     "roundB": "roue-action-verite"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "plus-probable",
+     "roundB": "defi-complicite"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "pari-du-couple",
+     "roundB": "chaine-humaine"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "blind-test-237",
+     "roundB": "coffre-souvenirs"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "emoji-code",
+     "roundB": "question-du-coeur"
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "Argent et projets",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "memory-souvenirs",
+     "roundB": "defi-du-jour"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "menu-du-couple",
+     "roundB": "vrai-faux-express"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "course-de-calcul",
+     "roundB": "roue-action-verite"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "photo-mystere",
+     "roundB": "defi-complicite"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "decathlon-etape",
+     "roundB": "chaine-humaine"
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "theme": "Souvenirs",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "proverbes",
+     "roundB": "coffre-souvenirs"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "qui-est-le-plus",
+     "roundB": "question-du-coeur"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "juste-budget",
+     "roundB": "defi-du-jour"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "dilemme",
+     "roundB": "vrai-faux-express"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "duel-de-clans",
+     "roundB": "roue-action-verite"
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "theme": "Quartiers et cuisine",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "trivia-237",
+     "roundB": "defi-complicite"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "contre-la-montre-inverse",
+     "roundB": "chaine-humaine"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "prix-juste-couple",
+     "roundB": "coffre-souvenirs"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "reflexes",
+     "roundB": "question-du-coeur"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "tabou-express",
+     "roundB": "defi-du-jour"
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "theme": "Complicité",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "miroir-parfait",
+     "roundB": "vrai-faux-express"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "jeunes-maries",
+     "roundB": "roue-action-verite"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "pari-du-couple",
+     "roundB": "defi-complicite"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "blind-test-237",
+     "roundB": "chaine-humaine"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "code-secret-duo",
+     "roundB": "coffre-souvenirs"
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "theme": "Semaine événement",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "quel-mbolo",
+     "roundB": "question-du-coeur"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "plus-probable",
+     "roundB": "defi-du-jour"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "course-de-calcul",
+     "roundB": "vrai-faux-express"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "photo-mystere",
+     "roundB": "roue-action-verite"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "decathlon-etape",
+     "roundB": "defi-complicite"
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "theme": "Musique et cinéma",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "qui-l-a-dit",
+     "roundB": "chaine-humaine"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "menu-du-couple",
+     "roundB": "coffre-souvenirs"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "juste-budget",
+     "roundB": "question-du-coeur"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "dilemme",
+     "roundB": "defi-du-jour"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "labyrinthe-a-deux",
+     "roundB": "vrai-faux-express"
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "theme": "Mystère",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "famille-en-or",
+     "roundB": "roue-action-verite"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "qui-est-le-plus",
+     "roundB": "defi-complicite"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "prix-juste-couple",
+     "roundB": "chaine-humaine"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "reflexes",
+     "roundB": "coffre-souvenirs"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "enquete-en-duo",
+     "roundB": "question-du-coeur"
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "theme": "Défis fous",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "memory-souvenirs",
+     "roundB": "defi-du-jour"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "contre-la-montre-inverse",
+     "roundB": "vrai-faux-express"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "pari-du-couple",
+     "roundB": "roue-action-verite"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "blind-test-237",
+     "roundB": "defi-complicite"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "bluff-verite",
+     "roundB": "chaine-humaine"
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "theme": "Le futur à deux",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "proverbes",
+     "roundB": "coffre-souvenirs"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "jeunes-maries",
+     "roundB": "question-du-coeur"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "course-de-calcul",
+     "roundB": "defi-du-jour"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "photo-mystere",
+     "roundB": "vrai-faux-express"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "emoji-code",
+     "roundB": "roue-action-verite"
+    }
+   ]
+  },
+  {
+   "week": 13,
+   "theme": "Finale de saison",
+   "days": [
+    {
+     "day": "monday",
+     "label": "Lundi",
+     "modifier": "classic",
+     "roundA": "miroir-parfait",
+     "roundB": "defi-complicite"
+    },
+    {
+     "day": "tuesday",
+     "label": "Mardi",
+     "modifier": "reversed",
+     "roundA": "plus-probable",
+     "roundB": "chaine-humaine"
+    },
+    {
+     "day": "wednesday",
+     "label": "Mercredi",
+     "modifier": "double",
+     "roundA": "juste-budget",
+     "roundB": "coffre-souvenirs"
+    },
+    {
+     "day": "thursday",
+     "label": "Jeudi",
+     "modifier": "sudden",
+     "roundA": "dilemme",
+     "roundB": "question-du-coeur"
+    },
+    {
+     "day": "friday",
+     "label": "Vendredi",
+     "modifier": "ultimate",
+     "roundA": "grand-decathlon",
+     "roundB": "defi-du-jour"
+    }
+   ]
+  }
+ ]
+}

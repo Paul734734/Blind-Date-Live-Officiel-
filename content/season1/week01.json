@@ -1,0 +1,1283 @@
+{
+ "season": 1,
+ "week": 1,
+ "theme": "Premiers regards",
+ "tagline": "Avant de tout vous dire, voyons ce que vous devinez déjà l’un de l’autre.",
+ "days": [
+  {
+   "day": "monday",
+   "label": "Lundi",
+   "modifier": "classic",
+   "rounds": [
+    {
+     "round": "A",
+     "maxPoints": 70,
+     "game": {
+      "slug": "miroir-parfait-s1w1",
+      "mechanic": "miroir-parfait",
+      "type": "mirror",
+      "name": "Le Miroir Parfait",
+      "edition": "Premiers regards",
+      "config": {
+       "points": {
+        "prediction": 3,
+        "streakCap": 5,
+        "streakStep": 2
+       },
+       "maxScore": 70
+      }
+     },
+     "questions": [
+      {
+       "payload": {
+        "text": "Un dimanche parfait pour toi, c’est…",
+        "guessText": "Pour ton partenaire, un dimanche parfait, c’est…",
+        "options": [
+         {
+          "id": "A",
+          "label": "Grasse matinée et télé sous la couette"
+         },
+         {
+          "id": "B",
+          "label": "Sortie en ville avec les amis"
+         },
+         {
+          "id": "C",
+          "label": "Repas de famille qui s’éternise"
+         },
+         {
+          "id": "D",
+          "label": "Balade et découverte d’un nouvel endroit"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Le plat qui te fait craquer à tous les coups ?",
+        "guessText": "Le plat qui le/la fait craquer à tous les coups ?",
+        "options": [
+         {
+          "id": "A",
+          "label": "Ndolé aux crevettes"
+         },
+         {
+          "id": "B",
+          "label": "Poulet DG"
+         },
+         {
+          "id": "C",
+          "label": "Poisson braisé et bâton de manioc"
+         },
+         {
+          "id": "D",
+          "label": "Koki ou taro sauce jaune"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Le matin, tu es plutôt…",
+        "guessText": "Le matin, il/elle est plutôt…",
+        "options": [
+         {
+          "id": "A",
+          "label": "Déjà debout et en mouvement"
+         },
+         {
+          "id": "B",
+          "label": "Trois réveils et un miracle"
+         },
+         {
+          "id": "C",
+          "label": "Silencieux(se) jusqu’à la première gorgée de thé ou de café"
+         },
+         {
+          "id": "D",
+          "label": "La musique dès l’ouverture des yeux"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Ta destination de rêve à deux ?",
+        "guessText": "Sa destination de rêve à deux ?",
+        "options": [
+         {
+          "id": "A",
+          "label": "Les plages de Kribi"
+         },
+         {
+          "id": "B",
+          "label": "Paris"
+         },
+         {
+          "id": "C",
+          "label": "Dubaï"
+         },
+         {
+          "id": "D",
+          "label": "Le Mont Cameroun et Buea"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Ton argent « plaisir » part surtout dans…",
+        "guessText": "Son argent « plaisir » part surtout dans…",
+        "options": [
+         {
+          "id": "A",
+          "label": "La nourriture et les sorties"
+         },
+         {
+          "id": "B",
+          "label": "Les vêtements et l’apparence"
+         },
+         {
+          "id": "C",
+          "label": "Les téléphones et les gadgets"
+         },
+         {
+          "id": "D",
+          "label": "L’aide à la famille et aux proches"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Le souvenir qui te fait toujours sourire vient de…",
+        "guessText": "Le souvenir qui le/la fait toujours sourire vient de…",
+        "options": [
+         {
+          "id": "A",
+          "label": "L’enfance, au quartier ou au village"
+         },
+         {
+          "id": "B",
+          "label": "Une soirée entre amis"
+         },
+         {
+          "id": "C",
+          "label": "Un voyage"
+         },
+         {
+          "id": "D",
+          "label": "Un moment partagé avec quelqu’un que j’aime"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Ta peur la plus tenace au quotidien ?",
+        "guessText": "Sa peur la plus tenace au quotidien ?",
+        "options": [
+         {
+          "id": "A",
+          "label": "Parler en public"
+         },
+         {
+          "id": "B",
+          "label": "Les insectes et les bêtes qui rampent"
+         },
+         {
+          "id": "C",
+          "label": "Rater une opportunité importante"
+         },
+         {
+          "id": "D",
+          "label": "Me retrouver seul(e) la nuit"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Quand ça ne va pas, tu préfères…",
+        "guessText": "Quand ça ne va pas, il/elle préfère…",
+        "options": [
+         {
+          "id": "A",
+          "label": "En parler tout de suite"
+         },
+         {
+          "id": "B",
+          "label": "T’isoler un moment"
+         },
+         {
+          "id": "C",
+          "label": "Sortir marcher et te changer les idées"
+         },
+         {
+          "id": "D",
+          "label": "Qu’on te prépare quelque chose à manger"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Ce qui t’inquiète le plus dans un couple ?",
+        "guessText": "Ce qui l’inquiète le plus dans un couple ?",
+        "options": [
+         {
+          "id": "A",
+          "label": "La routine"
+         },
+         {
+          "id": "B",
+          "label": "Le manque d’argent"
+         },
+         {
+          "id": "C",
+          "label": "Le manque de confiance"
+         },
+         {
+          "id": "D",
+          "label": "Perdre ma liberté"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Dans un groupe d’amis, tu es plutôt…",
+        "guessText": "Dans un groupe d’amis, il/elle est plutôt…",
+        "options": [
+         {
+          "id": "A",
+          "label": "Celui ou celle qui met l’ambiance"
+         },
+         {
+          "id": "B",
+          "label": "Celui ou celle qui organise tout"
+         },
+         {
+          "id": "C",
+          "label": "Celui ou celle qui écoute et conseille"
+         },
+         {
+          "id": "D",
+          "label": "Celui ou celle qui observe en silence"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      }
+     ]
+    },
+    {
+     "round": "B",
+     "maxPoints": 30,
+     "game": {
+      "slug": "question-du-coeur-s1w1",
+      "mechanic": "question-du-coeur",
+      "type": "validated_task",
+      "name": "La Question du Cœur",
+      "edition": "Premiers regards",
+      "config": {
+       "minWords": 15,
+       "points": {
+        "perPartner": 15
+       },
+       "maxScore": 30
+      }
+     },
+     "questions": [
+      {
+       "payload": {
+        "text": "Raconte le moment précis où tu as senti que ce serait lui ou elle, ou que votre histoire pouvait devenir sérieuse. Où étiez-vous ? Qu’a-t-il ou qu’a-t-elle dit ou fait ? Qu’est-ce que tu as ressenti ?",
+        "minWords": 15,
+        "validateLabel": "Cette réponse est sincère et complète"
+       },
+       "key": null,
+       "meta": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": "tuesday",
+   "label": "Mardi",
+   "modifier": "reversed",
+   "rounds": [
+    {
+     "round": "A",
+     "maxPoints": 70,
+     "game": {
+      "slug": "contre-la-montre-inverse-s1w1",
+      "mechanic": "contre-la-montre-inverse",
+      "type": "reverse",
+      "name": "Contre-la-montre inversé",
+      "edition": "Premiers regards",
+      "config": {
+       "points": {
+        "prediction": 3,
+        "streakCap": 5,
+        "streakStep": 2
+       },
+       "maxScore": 70
+      }
+     },
+     "questions": [
+      {
+       "payload": {
+        "text": "Tu reçois 50 000 FCFA que tu n’attendais pas. Ton premier réflexe ?",
+        "guessText": "Il/elle reçoit 50 000 FCFA inattendus. Son premier réflexe ?",
+        "options": [
+         {
+          "id": "A",
+          "label": "Les mettre de côté"
+         },
+         {
+          "id": "B",
+          "label": "T’offrir un petit plaisir"
+         },
+         {
+          "id": "C",
+          "label": "Inviter quelqu’un au restaurant"
+         },
+         {
+          "id": "D",
+          "label": "En envoyer une partie à la famille"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Soirée à la maison : tu choisis…",
+        "guessText": "Soirée à la maison : il/elle choisit…",
+        "options": [
+         {
+          "id": "A",
+          "label": "Un film d’action"
+         },
+         {
+          "id": "B",
+          "label": "Une série qu’on suit à deux"
+         },
+         {
+          "id": "C",
+          "label": "Une comédie africaine"
+         },
+         {
+          "id": "D",
+          "label": "Des jeux et de la musique"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Tu attends depuis une heure à un rendez-vous. Ta réaction ?",
+        "guessText": "Il/elle attend depuis une heure à un rendez-vous. Sa réaction ?",
+        "options": [
+         {
+          "id": "A",
+          "label": "Tu appelles tout de suite"
+         },
+         {
+          "id": "B",
+          "label": "Tu attends calmement"
+         },
+         {
+          "id": "C",
+          "label": "Tu es vexé(e) mais tu ne dis rien"
+         },
+         {
+          "id": "D",
+          "label": "Tu rentres et on verra plus tard"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Quelle musique te donne envie de danser chez toi ?",
+        "guessText": "Quelle musique lui donne envie de danser chez lui/elle ?",
+        "options": [
+         {
+          "id": "A",
+          "label": "Afrobeat"
+         },
+         {
+          "id": "B",
+          "label": "Makossa ou Bikutsi"
+         },
+         {
+          "id": "C",
+          "label": "Rumba ou Coupé-décalé"
+         },
+         {
+          "id": "D",
+          "label": "RnB ou Pop"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Ton message reste « vu » sans réponse pendant 3 heures. Tu…",
+        "guessText": "Son message reste « vu » 3 heures sans réponse. Il/elle…",
+        "options": [
+         {
+          "id": "A",
+          "label": "Relances gentiment"
+         },
+         {
+          "id": "B",
+          "label": "Attends patiemment"
+         },
+         {
+          "id": "C",
+          "label": "Te poses mille questions"
+         },
+         {
+          "id": "D",
+          "label": "Fais comme si de rien n’était"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Un ami te demande un service à la dernière minute alors que tu es fatigué(e). Tu…",
+        "guessText": "Un ami lui demande un service à la dernière minute alors qu’il/elle est fatigué(e). Il/elle…",
+        "options": [
+         {
+          "id": "A",
+          "label": "Dis oui sans hésiter"
+         },
+         {
+          "id": "B",
+          "label": "Dis oui mais en râlant"
+         },
+         {
+          "id": "C",
+          "label": "Proposes une autre solution"
+         },
+         {
+          "id": "D",
+          "label": "Refuses poliment"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "À une soirée où tu ne connais personne, tu…",
+        "guessText": "À une soirée où il/elle ne connaît personne, il/elle…",
+        "options": [
+         {
+          "id": "A",
+          "label": "Vas te présenter à tout le monde"
+         },
+         {
+          "id": "B",
+          "label": "Restes près de moi"
+         },
+         {
+          "id": "C",
+          "label": "Cherches un coin tranquille avec ton téléphone"
+         },
+         {
+          "id": "D",
+          "label": "Trouves vite un sujet de conversation avec quelqu’un"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Le cadeau qui te ferait le plus plaisir ?",
+        "guessText": "Le cadeau qui lui ferait le plus plaisir ?",
+        "options": [
+         {
+          "id": "A",
+          "label": "Un objet désiré depuis longtemps"
+         },
+         {
+          "id": "B",
+          "label": "Un repas préparé avec amour"
+         },
+         {
+          "id": "C",
+          "label": "Un week-end organisé en secret"
+         },
+         {
+          "id": "D",
+          "label": "Un long message sincère"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "En plein désaccord, ton premier réflexe ?",
+        "guessText": "En plein désaccord, son premier réflexe ?",
+        "options": [
+         {
+          "id": "A",
+          "label": "Argumenter point par point"
+         },
+         {
+          "id": "B",
+          "label": "Te taire pour calmer les choses"
+         },
+         {
+          "id": "C",
+          "label": "Plaisanter pour détendre"
+         },
+         {
+          "id": "D",
+          "label": "Sortir prendre l’air"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Une sortie prévue est annulée au dernier moment. Tu…",
+        "guessText": "Une sortie prévue est annulée au dernier moment. Il/elle…",
+        "options": [
+         {
+          "id": "A",
+          "label": "Proposes aussitôt un plan B"
+         },
+         {
+          "id": "B",
+          "label": "Boudes un moment"
+         },
+         {
+          "id": "C",
+          "label": "Dis « ce n’est pas grave » et tu passes à autre chose"
+         },
+         {
+          "id": "D",
+          "label": "En fais une blague"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      }
+     ]
+    },
+    {
+     "round": "B",
+     "maxPoints": 30,
+     "game": {
+      "slug": "defi-du-jour-s1w1",
+      "mechanic": "defi-du-jour",
+      "type": "daily_fact",
+      "name": "Défi du jour",
+      "edition": "Premiers regards",
+      "config": {
+       "points": {
+        "both": 30,
+        "one": 15
+       },
+       "maxScore": 30
+      }
+     },
+     "questions": [
+      {
+       "payload": {
+        "text": "Vrai ou Faux : le Cameroun est surnommé « l’Afrique en miniature ».",
+        "options": [
+         {
+          "id": "A",
+          "label": "Vrai"
+         },
+         {
+          "id": "B",
+          "label": "Faux"
+         }
+        ],
+        "seconds": 45,
+        "explanation": "Vrai : la variété de ses paysages, de ses climats, de ses peuples et de ses langues lui vaut ce surnom."
+       },
+       "key": "A",
+       "meta": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": "wednesday",
+   "label": "Mercredi",
+   "modifier": "double",
+   "rounds": [
+    {
+     "round": "A",
+     "maxPoints": 70,
+     "game": {
+      "slug": "juste-budget-s1w1",
+      "mechanic": "juste-budget",
+      "type": "budget",
+      "name": "Le Juste Budget",
+      "edition": "Premiers regards",
+      "config": {
+       "points": {
+        "inRange": 5,
+        "close": 2,
+        "bothMatch": 0
+       },
+       "maxScore": 70
+      }
+     },
+     "questions": [
+      {
+       "payload": {
+        "text": "Une recharge de bouteille de gaz domestique de 12,5 kg",
+        "unit": "FCFA",
+        "seconds": 45
+       },
+       "key": null,
+       "meta": {
+        "min": 6000,
+        "max": 7500,
+        "target": 6500,
+        "closePct": 0.05,
+        "verifyBeforeLaunch": true
+       }
+      },
+      {
+       "payload": {
+        "text": "Une course de taxi collectif en ville (trajet standard)",
+        "unit": "FCFA",
+        "seconds": 45
+       },
+       "key": null,
+       "meta": {
+        "min": 250,
+        "max": 400,
+        "target": 300,
+        "closePct": 0.05,
+        "verifyBeforeLaunch": true
+       }
+      },
+      {
+       "payload": {
+        "text": "Un sac de riz de 50 kg",
+        "unit": "FCFA",
+        "seconds": 45
+       },
+       "key": null,
+       "meta": {
+        "min": 25000,
+        "max": 35000,
+        "target": 30000,
+        "closePct": 0.05,
+        "verifyBeforeLaunch": true
+       }
+      },
+      {
+       "payload": {
+        "text": "Un plat de poisson braisé avec bâton de manioc dans un maquis",
+        "unit": "FCFA",
+        "seconds": 45
+       },
+       "key": null,
+       "meta": {
+        "min": 2500,
+        "max": 5000,
+        "target": 3500,
+        "closePct": 0.05,
+        "verifyBeforeLaunch": true
+       }
+      },
+      {
+       "payload": {
+        "text": "Un litre de super à la pompe",
+        "unit": "FCFA",
+        "seconds": 45
+       },
+       "key": null,
+       "meta": {
+        "min": 650,
+        "max": 850,
+        "target": 750,
+        "closePct": 0.05,
+        "verifyBeforeLaunch": true
+       }
+      }
+     ]
+    },
+    {
+     "round": "B",
+     "maxPoints": 30,
+     "game": {
+      "slug": "vrai-faux-express-s1w1",
+      "mechanic": "vrai-faux-express",
+      "type": "truefalse",
+      "name": "Le Grand Vrai ou Faux",
+      "edition": "Premiers regards",
+      "config": {
+       "maxScore": 30
+      }
+     },
+     "questions": [
+      {
+       "payload": {
+        "text": "Le Cameroun compte 10 régions.",
+        "options": [
+         {
+          "id": "A",
+          "label": "Vrai"
+         },
+         {
+          "id": "B",
+          "label": "Faux"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": "A",
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Le ndolé se prépare traditionnellement avec des feuilles de manioc.",
+        "options": [
+         {
+          "id": "A",
+          "label": "Vrai"
+         },
+         {
+          "id": "B",
+          "label": "Faux"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": "B",
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Le Mont Cameroun dépasse 4 000 mètres d’altitude.",
+        "options": [
+         {
+          "id": "A",
+          "label": "Vrai"
+         },
+         {
+          "id": "B",
+          "label": "Faux"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": "A",
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Yaoundé est une ville située sur la côte atlantique.",
+        "options": [
+         {
+          "id": "A",
+          "label": "Vrai"
+         },
+         {
+          "id": "B",
+          "label": "Faux"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": "B",
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Le Congo est un fleuve plus long que le Nil.",
+        "options": [
+         {
+          "id": "A",
+          "label": "Vrai"
+         },
+         {
+          "id": "B",
+          "label": "Faux"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": "B",
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Le koki se prépare à base de haricots niébé.",
+        "options": [
+         {
+          "id": "A",
+          "label": "Vrai"
+         },
+         {
+          "id": "B",
+          "label": "Faux"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": "A",
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "La devise du Cameroun est « Paix – Travail – Patrie ».",
+        "options": [
+         {
+          "id": "A",
+          "label": "Vrai"
+         },
+         {
+          "id": "B",
+          "label": "Faux"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": "A",
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Le Cameroun a une frontière commune avec la Côte d’Ivoire.",
+        "options": [
+         {
+          "id": "A",
+          "label": "Vrai"
+         },
+         {
+          "id": "B",
+          "label": "Faux"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": "B",
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Le makossa est un rythme originaire de Douala.",
+        "options": [
+         {
+          "id": "A",
+          "label": "Vrai"
+         },
+         {
+          "id": "B",
+          "label": "Faux"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": "A",
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Garoua est la capitale économique du Cameroun.",
+        "options": [
+         {
+          "id": "A",
+          "label": "Vrai"
+         },
+         {
+          "id": "B",
+          "label": "Faux"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": "B",
+       "meta": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": "thursday",
+   "label": "Jeudi",
+   "modifier": "sudden",
+   "rounds": [
+    {
+     "round": "A",
+     "maxPoints": 70,
+     "game": {
+      "slug": "dilemme-s1w1",
+      "mechanic": "dilemme",
+      "type": "dilemma",
+      "name": "Dilemme sous haute tension",
+      "edition": "Premiers regards",
+      "config": {
+       "points": {
+        "match": 12,
+        "allBonus": 10,
+        "streakCap": 0
+       },
+       "maxScore": 70
+      }
+     },
+     "questions": [
+      {
+       "payload": {
+        "text": "5 millions de FCFA vous tombent dessus. Vous…",
+        "options": [
+         {
+          "id": "A",
+          "label": "Investissez tout dans un projet commun"
+         },
+         {
+          "id": "B",
+          "label": "Partez pour le voyage de vos rêves"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Vous ne pouvez manger qu’un seul de ces plats jusqu’à la fin de vos jours :",
+        "options": [
+         {
+          "id": "A",
+          "label": "Le ndolé"
+         },
+         {
+          "id": "B",
+          "label": "Le poulet DG"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Votre week-end parfait :",
+        "options": [
+         {
+          "id": "A",
+          "label": "Chez nous, zéro écran, juste nous deux"
+         },
+         {
+          "id": "B",
+          "label": "Dehors toute la nuit, musique et ambiance"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Pour votre anniversaire, vous préférez recevoir…",
+        "options": [
+         {
+          "id": "A",
+          "label": "Une surprise totale, même ratée"
+         },
+         {
+          "id": "B",
+          "label": "Exactement ce que vous avez demandé"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      },
+      {
+       "payload": {
+        "text": "Après une dispute :",
+        "options": [
+         {
+          "id": "A",
+          "label": "On en parle tout de suite, même tard"
+         },
+         {
+          "id": "B",
+          "label": "On se laisse du temps, puis on en parle"
+         }
+        ],
+        "seconds": 45
+       },
+       "key": null,
+       "meta": null
+      }
+     ]
+    },
+    {
+     "round": "B",
+     "maxPoints": 30,
+     "game": {
+      "slug": "roue-action-verite-s1w1",
+      "mechanic": "roue-action-verite",
+      "type": "validated_task",
+      "name": "Roue Action ou Vérité",
+      "edition": "Premiers regards",
+      "config": {
+       "minWords": 0,
+       "points": {
+        "perPartner": 15
+       },
+       "maxScore": 30
+      }
+     },
+     "questions": [
+      {
+       "payload": {
+        "text": "Tournez la roue !",
+        "kind": "wheel",
+        "items": [
+         {
+          "type": "action",
+          "text": "Fais un compliment sincère à ton partenaire en le regardant dans les yeux pendant 10 secondes.",
+          "tone": "soft",
+          "active": true
+         },
+         {
+          "type": "action",
+          "text": "Imite la démarche de ton partenaire jusqu’à ce qu’il la reconnaisse.",
+          "tone": "soft",
+          "active": true
+         },
+         {
+          "type": "action",
+          "text": "Dansez 30 secondes sur la première chanson qui vous vient en tête.",
+          "tone": "soft",
+          "active": true
+         },
+         {
+          "type": "action",
+          "text": "Dis « je t’aime » de trois manières : sérieux, dramatique, en chuchotant.",
+          "tone": "soft",
+          "active": true
+         },
+         {
+          "type": "action",
+          "text": "Raconte votre première rencontre comme un commentateur de football.",
+          "tone": "soft",
+          "active": true
+         },
+         {
+          "type": "action",
+          "text": "Offre à ton partenaire un massage des mains de 30 secondes.",
+          "tone": "soft",
+          "active": true
+         },
+         {
+          "type": "verite",
+          "text": "Quelle est la première chose que tu as remarquée chez moi ?",
+          "tone": "soft",
+          "active": true
+         },
+         {
+          "type": "verite",
+          "text": "Quel petit détail de notre quotidien te fait sourire en secret ?",
+          "tone": "soft",
+          "active": true
+         },
+         {
+          "type": "verite",
+          "text": "Quelle est la plus belle surprise que tu aies imaginée pour nous ?",
+          "tone": "soft",
+          "active": true
+         },
+         {
+          "type": "verite",
+          "text": "Quel moment de notre histoire referais-tu sans rien changer ?",
+          "tone": "soft",
+          "active": true
+         },
+         {
+          "type": "verite",
+          "text": "Qu’ai-je fait récemment qui t’a vraiment touché(e) ?",
+          "tone": "soft",
+          "active": true
+         },
+         {
+          "type": "verite",
+          "text": "Quel rêve aimerais-tu qu’on réalise ensemble cette année ?",
+          "tone": "soft",
+          "active": true
+         }
+        ],
+        "validateLabel": "Mon partenaire l’a vraiment fait"
+       },
+       "key": null,
+       "meta": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "day": "friday",
+   "label": "Vendredi",
+   "modifier": "ultimate",
+   "rounds": [
+    {
+     "round": "A",
+     "maxPoints": 70,
+     "game": {
+      "slug": "enquete-en-duo-s1w1",
+      "mechanic": "enquete-en-duo",
+      "type": "enigma",
+      "name": "Enquête en duo",
+      "edition": "Premiers regards",
+      "config": {
+       "points": {
+        "noHint": 70,
+        "oneHint": 50,
+        "manyHints": 30
+       },
+       "maxScore": 70
+      }
+     },
+     "questions": [
+      {
+       "payload": {
+        "title": "Le gâteau a disparu",
+        "intro": "Mariage de Sandrine et Rodrigue à Douala. Entre 18 h et 19 h, le gâteau à étages a disparu de la salle du fond, qui ne s’ouvre que par la cuisine. Quatre personnes y avaient accès. Qui l’a pris ?",
+        "suspects": [
+         "Tonton Barnabé",
+         "Mireille",
+         "Junior",
+         "Maman Estelle"
+        ],
+        "maxAttempts": 3,
+        "seconds": 60,
+        "private": {
+         "A": [
+          "Indice 1 : une trace de crème a été relevée sur la poignée de la porte, côté gauche, à hauteur de main gauche.",
+          "Indice 2 : le DJ Junior est resté sur scène de 18 h à 19 h 30 sans la moindre pause.",
+          "Indice 3 : la porte de la salle du fond n’est accessible que par la cuisine."
+         ],
+         "B": [
+          "Indice 4 : Maman Estelle, la traiteuse, est droitière : elle ne fait rien de la main gauche.",
+          "Indice 5 : Tonton Barnabé est resté à la table d’honneur toute la soirée, photographié sans arrêt.",
+          "Indice 6 : la demoiselle d’honneur est gauchère."
+         ],
+         "hints": [
+          "Indice bonus 1 : le voleur ne figure sur aucune des photos officielles prises à 18 h 45.",
+          "Indice bonus 2 : le prénom du voleur compte huit lettres."
+         ]
+        }
+       },
+       "key": "mireille",
+       "meta": {
+        "maxAttempts": 3
+       }
+      }
+     ]
+    },
+    {
+     "round": "B",
+     "maxPoints": 30,
+     "game": {
+      "slug": "defi-complicite-s1w1",
+      "mechanic": "defi-complicite",
+      "type": "validated_task",
+      "name": "Défi Complicité",
+      "edition": "Premiers regards",
+      "config": {
+       "minWords": 8,
+       "points": {
+        "perPartner": 15
+       },
+       "maxScore": 30
+      }
+     },
+     "questions": [
+      {
+       "payload": {
+        "text": "Écrivez chacun un message d’au moins 8 mots qui commence par « Ce que j’ai remarqué chez toi cette semaine… ». Ne copiez pas l’autre, puis validez son message.",
+        "minWords": 8,
+        "validateLabel": "Ce message est sincère et complet"
+       },
+       "key": null,
+       "meta": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

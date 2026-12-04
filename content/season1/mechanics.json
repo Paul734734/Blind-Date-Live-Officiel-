@@ -1,0 +1,585 @@
+[
+ {
+  "id": "miroir-parfait",
+  "round": "A",
+  "emoji": "🪞",
+  "name": "Le Miroir Parfait",
+  "tagline": "Vous croyez bien le connaître ? Prouvez-le.",
+  "seconds": 45,
+  "rules": [
+   "Chacun répond d’abord à 10 questions sur lui-même, seul, sans voir l’autre.",
+   "Ensuite chacun devine les 10 réponses de son partenaire.",
+   "45 secondes par question : prends le temps de réfléchir, mais pas de retour en arrière.",
+   "Les réponses de l’autre restent cachées jusqu’à votre validation finale."
+  ],
+  "scoring": "3 points par bonne prédiction (20 prédictions) + bonus de série jusqu’à 10. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "contre-la-montre-inverse",
+  "round": "A",
+  "emoji": "⏱️",
+  "name": "Contre-la-montre inversé",
+  "tagline": "Mets-toi dans sa peau.",
+  "seconds": 45,
+  "rules": [
+   "Réponds d’abord à chacune des 10 questions pour toi.",
+   "Puis réponds comme ton partenaire le ferait : tu changes de place.",
+   "45 secondes par question.",
+   "Le serveur compare ta prédiction à sa vraie réponse."
+  ],
+  "scoring": "3 points par bonne prédiction (20 prédictions) + bonus de cohérence jusqu’à 10. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "juste-budget",
+  "round": "A",
+  "emoji": "💰",
+  "name": "Le Juste Budget",
+  "tagline": "Le vrai prix des choses… version Cameroun.",
+  "seconds": 45,
+  "rules": [
+   "5 objets ou services de la vie courante, un à un.",
+   "Chacun donne son estimation en FCFA, seul, en 45 secondes.",
+   "Les fourchettes sont secrètes et fixées par l’organisation.",
+   "Estimer dans la fourchette rapporte des points ; être très proche de la valeur cible en rapporte plus."
+  ],
+  "scoring": "5 points par estimation dans la fourchette, +2 si très proche (±5 %). 10 estimations. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "dilemme",
+  "round": "A",
+  "emoji": "⚡",
+  "name": "Dilemme sous haute tension",
+  "tagline": "Deux choix. À vous de trancher.",
+  "seconds": 45,
+  "rules": [
+   "5 dilemmes à deux options.",
+   "Chacun choisit seul, avec 45 secondes par dilemme : sans réponse, c’est un choix perdu.",
+   "Vous marquez quand vous choisissez la même option."
+  ],
+  "scoring": "12 points par choix identique, +10 si les cinq correspondent. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "enquete-en-duo",
+  "round": "A",
+  "emoji": "🕵️",
+  "name": "Enquête en duo",
+  "tagline": "Chacun détient la moitié de la vérité.",
+  "seconds": 60,
+  "rules": [
+   "Une énigme, 6 indices : le partenaire A reçoit les indices 1 à 3, le partenaire B les indices 4 à 6.",
+   "Vous ne pouvez rien résoudre seuls : parlez-vous via la messagerie du duo.",
+   "Proposez une réponse commune. 3 tentatives maximum.",
+   "Deux indices bonus existent, mais chacun fait baisser vos points."
+  ],
+  "scoring": "70 points sans indice bonus, 50 avec un indice, 30 avec deux. Échec : 0. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "qui-l-a-dit",
+  "round": "A",
+  "emoji": "🗣️",
+  "name": "Qui l’a dit ?",
+  "tagline": "Une réplique. Quatre suspects.",
+  "seconds": 45,
+  "rules": [
+   "10 répliques, citations ou expressions cultes de la culture camerounaise et africaine.",
+   "Pour chacune, choisis qui l’a dite parmi 4 propositions.",
+   "45 secondes par réplique, chacun joue seul."
+  ],
+  "scoring": "7 points par bonne réponse (5 répliques chacun). Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "jeunes-maries",
+  "round": "A",
+  "emoji": "💍",
+  "name": "Les Jeunes Mariés",
+  "tagline": "« Qui de nous deux… ? » Soyez d’accord.",
+  "seconds": 45,
+  "rules": [
+   "10 questions du type « Qui de nous deux est le plus dépensier ? ».",
+   "Chacun répond seul : « Moi » ou « Mon partenaire ».",
+   "Vous marquez quand vos deux réponses désignent la même personne."
+  ],
+  "scoring": "7 points par question où vous désignez la même personne. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "prix-juste-couple",
+  "round": "A",
+  "emoji": "🏷️",
+  "name": "Le Prix Juste du Couple",
+  "tagline": "Une seule estimation pour deux.",
+  "seconds": 45,
+  "rules": [
+   "5 objets de la vie courante.",
+   "Chacun estime le prix ; l’estimation du duo est la moyenne des deux.",
+   "Plus la moyenne est proche du vrai prix, plus vous marquez."
+  ],
+  "scoring": "Par objet : 14 points à ±5 %, 10 points à ±15 %, 5 points à ±30 %. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "reflexes",
+  "round": "A",
+  "emoji": "🎯",
+  "name": "Réflexes",
+  "tagline": "Les nerfs d’acier se partagent.",
+  "seconds": 6,
+  "rules": [
+   "10 manches : un signal vert apparaît après un délai aléatoire.",
+   "Appuyez le plus vite possible, mais jamais avant le signal vert.",
+   "Les temps sont mesurés et vérifiés par le serveur.",
+   "Chaque partenaire joue sa part ; le duo additionne."
+  ],
+  "scoring": "Par manche : 7 points sous 0,4 s, 5 points sous 0,6 s, 3 points sous 0,9 s. Un départ trop tôt vaut 0.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "bluff-verite",
+  "round": "A",
+  "emoji": "🎭",
+  "name": "Bluff ou Vérité",
+  "tagline": "Il ment… ou pas ?",
+  "seconds": 45,
+  "rules": [
+   "Chacun prépare 3 anecdotes : vraies ou inventées. Le statut reste secret.",
+   "Votre partenaire lit chaque anecdote et choisit « Vérité » ou « Bluff ».",
+   "Vous ne voyez jamais le statut avant d’avoir validé votre choix."
+  ],
+  "scoring": "10 points par bonne détection (6 détections) + 10 si vous détectez tous les deux au moins 2 bluffs sur 3. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "famille-en-or",
+  "round": "A",
+  "emoji": "🏆",
+  "name": "Famille en Or version couple",
+  "tagline": "Pensez comme tout le monde. Mais mieux.",
+  "seconds": 45,
+  "rules": [
+   "5 questions de sondage (« Citez un cadeau pour la Saint-Valentin »).",
+   "Chacun donne sa réponse libre en 45 secondes.",
+   "Votre réponse est rapprochée du classement des réponses les plus données."
+  ],
+  "scoring": "Réponse n°1 : 7 points, n°2 : 5, n°3 : 3, autre réponse listée : 1, hors liste : 0. 5 questions × 2 joueurs. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "plus-probable",
+  "round": "A",
+  "emoji": "🤔",
+  "name": "Le Plus Probable",
+  "tagline": "Qui craquerait en premier ?",
+  "seconds": 45,
+  "rules": [
+   "10 situations imaginaires : « Qui de nous deux pleurerait en premier devant un film ? »",
+   "Chacun désigne seul « Moi » ou « Mon partenaire ».",
+   "Vous marquez quand vos réponses désignent la même personne."
+  ],
+  "scoring": "7 points par accord. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "pari-du-couple",
+  "round": "A",
+  "emoji": "🎲",
+  "name": "Le Pari du Couple",
+  "tagline": "Votre flair, sans un franc en jeu.",
+  "seconds": 45,
+  "rules": [
+   "5 pronostics sur des événements à venir (sport, culture, actualité locale).",
+   "Chacun pronostique seul avant la fermeture du jeu.",
+   "Les résultats sont saisis avec leur source par l’organisation."
+  ],
+  "scoring": "14 points par bon pronostic de duo (les deux justes). Aucun argent n’est misé. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "blind-test-237",
+  "round": "A",
+  "emoji": "🎧",
+  "name": "Blind Test Culture 237",
+  "tagline": "Reconnaissez le son, la réplique, l’ambiance.",
+  "seconds": 45,
+  "rules": [
+   "5 extraits audio ou références culturelles camerounaises et africaines.",
+   "45 secondes pour répondre après chaque extrait.",
+   "Les extraits utilisés sont libres de droits ou autorisés par leurs auteurs."
+  ],
+  "scoring": "7 points par bonne réponse (5 extraits chacun). Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "emoji-code",
+  "round": "A",
+  "emoji": "🧩",
+  "name": "Emoji Code",
+  "tagline": "Racontez un film en quatre emojis.",
+  "seconds": 45,
+  "rules": [
+   "Chacun reçoit 2 sujets (film, plat, quartier, chanson) à encoder avec 4 emojis maximum.",
+   "Votre partenaire doit retrouver chaque sujet parmi 6 propositions.",
+   "Le sujet n’est jamais visible pour le décodeur."
+  ],
+  "scoring": "70 points × (décodages réussis ÷ 4). Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "memory-souvenirs",
+  "round": "A",
+  "emoji": "🧠",
+  "name": "Memory des Souvenirs",
+  "tagline": "Retrouvez les paires avant la fin du temps.",
+  "seconds": 90,
+  "rules": [
+   "Une grille de cartes cachées : images et moments de culture commune.",
+   "Retournez deux cartes à la fois pour former une paire.",
+   "Chaque partenaire joue à tour de rôle, 90 secondes pour le duo."
+  ],
+  "scoring": "70 points × (paires trouvées ÷ paires totales), +5 de rapidité si tout est trouvé avant 60 s (plafonné à 70).",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "menu-du-couple",
+  "round": "A",
+  "emoji": "🍽️",
+  "name": "Le Menu du Couple",
+  "tagline": "Son plat. Sa boisson. Son dessert.",
+  "seconds": 45,
+  "rules": [
+   "Chacun compose son menu idéal (plat, boisson, dessert).",
+   "Ensuite chacun devine le menu de l’autre parmi 4 propositions par catégorie.",
+   "45 secondes par catégorie."
+  ],
+  "scoring": "70 points × (bonnes prédictions ÷ 6). Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "course-de-calcul",
+  "round": "A",
+  "emoji": "🧮",
+  "name": "Course de Calcul",
+  "tagline": "Du calcul mental, en relais.",
+  "seconds": 45,
+  "rules": [
+   "10 calculs de difficulté croissante.",
+   "Vous jouez en alternance : un calcul chacun.",
+   "45 secondes par calcul, pas de calculatrice."
+  ],
+  "scoring": "7 points par bonne réponse. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "photo-mystere",
+  "round": "A",
+  "emoji": "📷",
+  "name": "Photo Mystère",
+  "tagline": "Elle se dévoile peu à peu.",
+  "seconds": 15,
+  "rules": [
+   "5 photos floutées (libres de droits) qui se précisent pendant 15 secondes.",
+   "Plus vous répondez tôt, plus vous marquez.",
+   "Chaque partenaire joue seul."
+  ],
+  "scoring": "Par photo et par joueur : 7 points avant 5 s, 5 avant 10 s, 3 avant 15 s. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "decathlon-etape",
+  "round": "A",
+  "emoji": "🏅",
+  "name": "Décathlon d’étape",
+  "tagline": "Cinq épreuves éclair, un seul score.",
+  "seconds": 45,
+  "rules": [
+   "5 mini-épreuves tirées des semaines précédentes.",
+   "Chaque épreuve garde ses règles d’origine et son temps.",
+   "Les points de chaque épreuve sont additionnés."
+  ],
+  "scoring": "14 points maximum par mini-épreuve. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "proverbes",
+  "round": "A",
+  "emoji": "📜",
+  "name": "Proverbes à compléter",
+  "tagline": "La sagesse des anciens, en un clin d’œil.",
+  "seconds": 45,
+  "rules": [
+   "10 proverbes africains incomplets.",
+   "Choisis la bonne fin parmi 4 propositions.",
+   "45 secondes par proverbe."
+  ],
+  "scoring": "7 points par bonne réponse (5 proverbes chacun). Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "qui-est-le-plus",
+  "round": "A",
+  "emoji": "🔍",
+  "name": "Qui est le plus… ?",
+  "tagline": "Classez-vous sans vous trahir.",
+  "seconds": 45,
+  "rules": [
+   "5 traits de caractère (le plus têtu, le plus romantique…).",
+   "Pour chacun, désignez qui du duo le porte le plus.",
+   "Vous marquez quand vos choix concordent."
+  ],
+  "scoring": "14 points par accord. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "duel-de-clans",
+  "round": "A",
+  "emoji": "⚔️",
+  "name": "Duel de Clans",
+  "tagline": "Deux couples. Cinq questions. Un seul clan.",
+  "seconds": 45,
+  "rules": [
+   "Votre duo est opposé à un autre duo sur les mêmes 5 questions.",
+   "Les deux partenaires répondent à chaque question.",
+   "Le clan qui marque le plus gagne la manche."
+  ],
+  "scoring": "10 points par bonne réponse, jusqu’à 50, +20 de victoire du duel. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "trivia-237",
+  "round": "A",
+  "emoji": "🌍",
+  "name": "Trivia 237",
+  "tagline": "Votre culture locale, au chrono.",
+  "seconds": 45,
+  "rules": [
+   "10 questions sur le Cameroun et l’Afrique : histoire, cuisine, musique, géographie.",
+   "45 secondes par question, chacun joue seul.",
+   "Une seule bonne réponse sur quatre."
+  ],
+  "scoring": "7 points par bonne réponse (5 questions chacun). Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "tabou-express",
+  "round": "A",
+  "emoji": "🚫",
+  "name": "Tabou Express",
+  "tagline": "Faites-le deviner. Sans le dire.",
+  "seconds": 45,
+  "rules": [
+   "Le descripteur reçoit un mot secret et 8 cartes d’indices dont 3 sont interdites.",
+   "Il sélectionne 3 cartes autorisées ; choisir une carte interdite annule la manche.",
+   "L’autre devine parmi 6 mots.",
+   "Les rôles s’inversent à la manche suivante."
+  ],
+  "scoring": "70 points × (mots devinés ÷ 4). Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "code-secret-duo",
+  "round": "A",
+  "emoji": "🔐",
+  "name": "Code Secret duo",
+  "tagline": "Un coffre, deux moitiés d’indices.",
+  "seconds": 45,
+  "rules": [
+   "Un code à 4 chiffres à trouver.",
+   "Chaque partenaire reçoit 2 indices différents.",
+   "Mettez-vous d’accord et saisissez le code : 3 tentatives."
+  ],
+  "scoring": "70 points au premier essai, 50 au deuxième, 30 au troisième. Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "quel-mbolo",
+  "round": "A",
+  "emoji": "🗨️",
+  "name": "Quel Mbolo ?",
+  "tagline": "Camfranglais : saurez-vous traduire ?",
+  "seconds": 45,
+  "rules": [
+   "10 expressions d’argot camerounais.",
+   "Choisis le vrai sens parmi 4 propositions.",
+   "45 secondes par expression."
+  ],
+  "scoring": "7 points par bonne réponse (5 expressions chacune). Maximum 70.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "labyrinthe-a-deux",
+  "round": "A",
+  "emoji": "🧭",
+  "name": "Labyrinthe à deux",
+  "tagline": "Je vois le plan. Tu vois la sortie.",
+  "seconds": 90,
+  "rules": [
+   "Chaque partenaire voit seulement une moitié du plan.",
+   "L’un guide, l’autre se déplace : échangez via la messagerie du duo.",
+   "Atteignez la sortie en moins de déplacements possible, 90 secondes maximum."
+  ],
+  "scoring": "70 points si la sortie est atteinte au minimum de déplacements, dégressif ensuite. Échec : 0.",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "grand-decathlon",
+  "round": "A",
+  "emoji": "👑",
+  "name": "Le Grand Décathlon",
+  "tagline": "La finale de saison. Dix épreuves. Une couronne.",
+  "seconds": 45,
+  "rules": [
+   "10 épreuves choisies parmi les meilleures de la saison.",
+   "Chaque épreuve garde son barème d’origine.",
+   "Un bonus de performance globale récompense la régularité."
+  ],
+  "scoring": "7 points maximum par épreuve + 0 à 10 de bonus de régularité. Maximum 80 (plafonné à 70 avant le coefficient).",
+  "maxPoints": 70,
+  "countdown": 10
+ },
+ {
+  "id": "question-du-coeur",
+  "round": "B",
+  "emoji": "💌",
+  "name": "La Question du Cœur",
+  "tagline": "Une question, deux réponses sincères.",
+  "seconds": 90,
+  "rules": [
+   "Une question sur votre histoire.",
+   "Chacun écrit sa réponse (longueur minimale indiquée).",
+   "Puis chacun lit la réponse de l’autre et la valide.",
+   "Copier la réponse de l’autre annule les points."
+  ],
+  "scoring": "15 points par partenaire dont la réponse est complète et validée. Maximum 30.",
+  "maxPoints": 30,
+  "countdown": 10
+ },
+ {
+  "id": "defi-du-jour",
+  "round": "B",
+  "emoji": "🎁",
+  "name": "Défi du jour",
+  "tagline": "Une question. Un duo. Une chance.",
+  "seconds": 45,
+  "rules": [
+   "Une seule question (Vrai ou Faux, Miroir ou Dilemme).",
+   "Chacun répond seul, sans voir la réponse de l’autre.",
+   "Une seule tentative : la réponse est définitive une fois validée."
+  ],
+  "scoring": "30 points si les deux ont juste, 15 si un seul a juste. Maximum 30.",
+  "maxPoints": 30,
+  "countdown": 10
+ },
+ {
+  "id": "vrai-faux-express",
+  "round": "B",
+  "emoji": "✅",
+  "name": "Le Grand Vrai ou Faux",
+  "tagline": "Dix affirmations. Vrai… ou faux ?",
+  "seconds": 45,
+  "rules": [
+   "10 affirmations, vraies ou fausses.",
+   "Chacun répond à toutes, le plus vite possible.",
+   "45 secondes par affirmation, sans stress."
+  ],
+  "scoring": "30 points × (bonnes réponses des deux ÷ 20), arrondi. Maximum 30.",
+  "maxPoints": 30,
+  "countdown": 10
+ },
+ {
+  "id": "roue-action-verite",
+  "round": "B",
+  "emoji": "🎡",
+  "name": "Roue Action ou Vérité",
+  "tagline": "Tournez. Osez. Validez.",
+  "seconds": 60,
+  "rules": [
+   "La roue tire un défi ou une question, identique pour vous deux.",
+   "Chacun l’accomplit (ou y répond) devant l’autre.",
+   "Chacun valide la réalisation de son partenaire."
+  ],
+  "scoring": "15 points par partenaire dont le défi est validé par l’autre. Maximum 30.",
+  "maxPoints": 30,
+  "countdown": 10
+ },
+ {
+  "id": "defi-complicite",
+  "round": "B",
+  "emoji": "🤝",
+  "name": "Défi Complicité",
+  "tagline": "Une mission à deux, un vrai moment.",
+  "seconds": 120,
+  "rules": [
+   "Une mission du quotidien est lancée.",
+   "Chacun la réalise puis l’écrit (longueur minimale indiquée).",
+   "Chacun valide la réalisation de l’autre."
+  ],
+  "scoring": "15 points par partenaire dont la mission est complète et validée. Maximum 30.",
+  "maxPoints": 30,
+  "countdown": 10
+ },
+ {
+  "id": "chaine-humaine",
+  "round": "B",
+  "emoji": "🔗",
+  "name": "La Chaîne Humaine",
+  "tagline": "Terminez la phrase de l’autre.",
+  "seconds": 90,
+  "rules": [
+   "Chacun commence une phrase (« Ce que j’admire chez toi… »).",
+   "Votre partenaire la termine en écrivant au moins 10 mots.",
+   "Chacun valide la fin de phrase reçue."
+  ],
+  "scoring": "15 points par partenaire dont la phrase est complète et validée. Maximum 30.",
+  "maxPoints": 30,
+  "countdown": 10
+ },
+ {
+  "id": "coffre-souvenirs",
+  "round": "B",
+  "emoji": "🗝️",
+  "name": "Le Coffre à Souvenirs",
+  "tagline": "Ce que vous gardez, ce que vous vous rappelez.",
+  "seconds": 60,
+  "rules": [
+   "Le duo ajoute un souvenir (date, lieu, phrase).",
+   "Un jeu plus tard demande à chacun d’en retrouver les détails.",
+   "Les réponses sont comparées aux détails que vous avez saisis."
+  ],
+  "scoring": "30 points × (détails exacts ÷ détails posés). Maximum 30.",
+  "maxPoints": 30,
+  "countdown": 10
+ }
+]

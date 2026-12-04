@@ -1,70 +1,61 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useApp } from '../context/AppContext'
-import { useDb, useNow, fmtCountdown } from '../hooks/useDb'
-import { answer, attemptOf, dailyQuestions, goTo, startAttempt, submit, windowAt } from '../services/gameService'
 import Button from '../components/ui/Button'
+import GameIntro from '../components/GameIntro'
+import RoundPlayer from '../components/play/RoundPlayer'
+import { DAY_KEYS, RoundDef, Summary, WEEK1, loadResults, resetResults, roundsOf, saveResult } from '../data/play'
+import { MODIFIERS, mechanic } from '../data/season1'
+
+const todayKey = () => { const d = new Date().getDay(); return DAY_KEYS[d >= 1 && d <= 5 ? d - 1 : 0].key }
+const initialDay = () => { try { const s = sessionStorage.getItem('bdl_test_day'); if (s && DAY_KEYS.some((d) => d.key === s)) { sessionStorage.removeItem('bdl_test_day'); return s } } catch { /* ignore */ } return todayKey() }
 
 export default function GamesArenaView() {
-  const { user, duo, go, toast } = useApp()
-  const db = useDb()
-  const now = useNow()
-  const [busy, setBusy] = useState(false)
-  if (!user) return null
-  const w = windowAt(now)
-  if (!duo || duo.status === 'pending' || duo.status === 'suspended' || duo.status === 'standby') {
-    return <div className="mx-auto max-w-md space-y-4 rounded-3xl bg-white p-6 text-center shadow-card"><h1 className="text-xl font-extrabold">Un duo actif est nécessaire</h1><p className="text-sm">{duo?.status === 'suspended' ? 'Votre duo est suspendu.' : duo?.status === 'standby' ? 'Votre duo est en stand-by.' : 'Créez ou confirmez votre duo pour jouer.'}</p><Button onClick={() => go('us')}>Gérer mon duo</Button></div>
-  }
-  const att = attemptOf(user.id, w.id)
-  const stale = db.attempts.find((a) => a.userId === user.id && a.status === 'in_progress' && a.windowId !== w.id)
-  const qs = dailyQuestions(w.id)
-  const run = async (fn: () => void) => {
-    if (busy) return
-    setBusy(true)
-    try { fn() } catch (e) { toast('error', (e as Error).message) } finally { setBusy(false) }
-  }
-  const head = <div className="mb-4 flex items-center justify-between text-sm"><h1 className="text-2xl font-extrabold">Défi du jour</h1><span className="rounded-full bg-white px-3 py-1 font-bold shadow-card">⏳ {fmtCountdown(w.end - now)}</span></div>
+  const { toast } = useApp()
+  const [dayKey, setDayKey] = useState(initialDay)
+  const [solo, setSolo] = useState(true)
+  const [intro, setIntro] = useState<RoundDef | null>(null)
+  const [playing, setPlaying] = useState<RoundDef | null>(null)
+  const [results, setResults] = useState(loadResults)
+  const day = DAY_KEYS.find((d) => d.key === dayKey)!, mod = MODIFIERS[day.modifier], rounds = roundsOf(dayKey)
+  const onFinish = useCallback((s: Summary) => { if (playing) { saveResult(playing.day, playing.letter, s); setResults(loadResults()) } }, [playing])
+  const got = rounds.map((r) => results[`${dayKey}:${r.letter}`])
+  const total = got.every(Boolean) ? got.reduce((a, s) => a + s.final, 0) : null
 
-  if (att?.status === 'done') {
-    return (
-      <div className="mx-auto max-w-xl space-y-4">{head}
-        <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="space-y-3 rounded-3xl bg-white p-6 text-center shadow-card">
-          <p className="text-4xl">🎉</p><p className="text-3xl font-extrabold text-brand">{att.score} points</p><p className="text-sm">{att.correct}/{qs.length} bonnes réponses</p>
-          <p className="font-semibold">Bravo ! Tu as terminé ton défi du jour. Tes points ont été ajoutés au classement. Rendez-vous demain ! ❤️</p>
-          <Button onClick={() => go('ranking')}>Voir le classement</Button>
-        </motion.div>
-        <ul className="space-y-2">{qs.map((q, i) => <li key={q.q} className={`rounded-2xl p-3 text-sm shadow-card ${att.answers[i] === q.a ? 'bg-green-100' : 'bg-red-50'}`}><b>{q.q}</b><br />Ta réponse : {att.answers[i] === null ? '—' : q.o[att.answers[i] as number]} · Bonne réponse : {q.o[q.a]}</li>)}</ul>
-      </div>
-    )
-  }
-
-  if (att) {
-    const q = qs[att.idx]
-    const picked = att.answers[att.idx]
-    const last = att.idx === qs.length - 1
-    return (
-      <div className="mx-auto max-w-xl">{head}
-        <div className="mb-3 h-2 overflow-hidden rounded-full bg-white"><motion.div className="h-full bg-brand" animate={{ width: `${((att.idx + 1) / qs.length) * 100}%` }} /></div>
-        <h2 className="mb-4 text-xl font-extrabold">{att.idx + 1}/{qs.length} · {q.q}</h2>
-        <div className="grid gap-3">{q.o.map((o, k) => <Button key={o} variant="secondary" className={picked === k ? '!border-brand !bg-lilac-200' : ''} onClick={() => run(() => answer(att.id, k))}>{o}</Button>)}</div>
-        <div className="mt-5 flex gap-3">
-          {att.idx > 0 && <Button variant="secondary" className="flex-1" onClick={() => goTo(att.id, att.idx - 1)}>Précédent</Button>}
-          {!last && <Button className="flex-1" variant={picked === null ? 'disabled' : 'primary'} onClick={() => goTo(att.id, att.idx + 1)}>Suivant</Button>}
-          {last && <Button className="flex-1" variant={busy ? 'loading' : att.answers.includes(null) ? 'disabled' : 'primary'} onClick={() => run(() => { submit(att.id); toast('success', 'Participation enregistrée.') })}>Valider mes réponses</Button>}
-        </div>
-        {last && att.answers.includes(null) && <p className="mt-2 text-center text-xs text-brand-ink/60">Répondez à toutes les questions pour valider.</p>}
-      </div>
-    )
-  }
+  if (playing) return <RoundPlayer key={`${playing.day}${playing.letter}`} round={playing} solo={solo} onFinish={onFinish} onExit={() => setPlaying(null)} />
 
   return (
-    <div className="mx-auto max-w-xl space-y-4">{head}
-      {stale && <p className="rounded-2xl bg-red-50 p-3 text-sm font-semibold text-red-700">Temps écoulé : votre participation du {stale.windowId} n’a pas été validée.</p>}
-      <div className="space-y-3 rounded-3xl bg-white p-6 text-center shadow-card">
-        <p className="text-4xl">🎮</p><h2 className="text-xl font-extrabold">Quiz du jour · {qs.length} questions</h2>
-        <p className="text-sm text-brand-ink/70">Ouvert à 20h00, vous avez 24 h pour jouer, à l’heure de votre choix. Une seule tentative par jour.</p>
-        <Button variant={busy ? 'loading' : 'primary'} onClick={() => run(() => startAttempt(user.id, duo.id))}>Démarrer le défi</Button>
+    <div className="mx-auto w-full max-w-xl space-y-4 sm:max-w-2xl">
+      <div className="flex items-center justify-between gap-3"><h1 className="text-2xl font-extrabold">Défi du jour</h1><span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-brand shadow-card">Semaine 1 · {WEEK1.theme}</span></div>
+      <p className="rounded-2xl bg-white p-3 text-xs font-semibold text-brand shadow-card">🧪 Mode test : tu joues les vrais jeux de la semaine 1 pour juger le contenu. Les points ne vont pas encore au classement.</p>
+      <div className="flex gap-2 overflow-x-auto pb-1 scroll-hide" role="tablist" aria-label="Jour de la semaine">
+        {DAY_KEYS.map((d) => <button key={d.key} role="tab" aria-selected={dayKey === d.key} onClick={() => setDayKey(d.key)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold ${dayKey === d.key ? 'bg-brand text-white' : 'bg-white text-brand'}`}>{d.label}</button>)}
       </div>
+      <div className="grid grid-cols-2 gap-2 rounded-full bg-white p-1 shadow-card" role="group" aria-label="Mode de jeu">
+        <button aria-pressed={solo} onClick={() => setSolo(true)} className={`rounded-full px-3 py-2 text-xs font-bold sm:text-sm ${solo ? 'bg-brand text-white' : 'text-brand'}`}>🤖 Partenaire simulé</button>
+        <button aria-pressed={!solo} onClick={() => setSolo(false)} className={`rounded-full px-3 py-2 text-xs font-bold sm:text-sm ${!solo ? 'bg-brand text-white' : 'text-brand'}`}>👫 Je joue les deux rôles</button>
+      </div>
+      <motion.div key={dayKey} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-3 rounded-3xl bg-gradient-to-b from-[#f3e8ff] to-[#fae8ff] p-4 shadow-card">
+        <div className="flex flex-wrap items-center justify-between gap-2"><b className="text-lg text-brand-ink">{day.label}</b><span className="rounded-full bg-white px-3 py-1 text-[11px] font-bold text-brand">{mod.emoji} {mod.name}</span></div>
+        <p className="text-xs text-brand-ink/70">{mod.blurb} · {day.modifier === 'ultimate' ? '150' : '100'} points possibles</p>
+        {rounds.map((r) => {
+          const m = mechanic(r.mechanic)!, s = results[`${dayKey}:${r.letter}`]
+          return (
+            <div key={r.letter} className="space-y-3 rounded-2xl bg-white p-3 shadow-card">
+              <div className="flex min-w-0 items-center gap-3"><span className="text-3xl">{m.emoji}</span>
+                <div className="min-w-0 flex-1"><span className="block text-[11px] font-bold uppercase text-brand">Manche {r.letter} · {r.maxPoints} pts</span><b className="block break-words text-brand-ink">{m.name}</b><span className="block text-xs text-brand-ink/70">{m.tagline}</span></div>
+                {s && <span className="shrink-0 rounded-full bg-green-100 px-3 py-1 text-xs font-extrabold text-green-800">{s.final} pts</span>}</div>
+              <div className="grid grid-cols-2 gap-2"><Button variant="secondary" onClick={() => setIntro(r)}>Règles</Button><Button onClick={() => setIntro({ ...r, name: 'play' })}>{s ? 'Rejouer' : 'Jouer'}</Button></div>
+            </div>
+          )
+        })}
+        {total !== null && <p className="rounded-2xl bg-white p-3 text-center text-sm font-extrabold text-brand">🏁 Total du jour : {total} points</p>}
+      </motion.div>
+      <button onClick={() => { resetResults(); setResults({}); toast('success', 'Tests réinitialisés') }} className="mx-auto block text-xs font-semibold text-brand-ink/60 underline">Réinitialiser mes scores de test</button>
+      {intro && (() => {
+        const play = intro.name === 'play', real = rounds.find((r) => r.letter === intro.letter)!
+        return <GameIntro m={mechanic(intro.mechanic)!} onClose={() => setIntro(null)} onStart={play ? () => { setIntro(null); setPlaying(real) } : undefined} />
+      })()}
     </div>
   )
 }

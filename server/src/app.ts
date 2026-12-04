@@ -37,8 +37,11 @@ export function buildApp(s: Services) {
 
   app.post('/api/game-sessions', authed, h(async (req, res) => { const b = body(z.object({ dayId: z.number().int(), wager: z.number().int().min(0).optional() }), req); res.status(201).json(await s.startSession(req.user!.id, b.dayId, b.wager ?? 0)) }))
   app.put('/api/game-sessions/:id/answers', authed, h(async (req, res) => {
-    const b = body(z.object({ self: z.record(z.string(), z.any()).optional(), guess: z.record(z.string(), z.any()).optional(), hints: z.number().int().min(0).optional(), attempts: z.number().int().min(1).optional() }), req)
+    const b = body(z.object({ self: z.record(z.string(), z.any()).optional(), guess: z.record(z.string(), z.any()).optional(), validates: z.boolean().optional() }), req)
     await s.saveAnswers(req.user!.id, id(req), b); res.status(204).end() }))
+  app.post('/api/game-sessions/:id/hint', authed, h(async (req, res) => res.json(await s.requestHint(req.user!.id, id(req)))))
+  app.post('/api/game-sessions/:id/guess', authed, h(async (req, res) => { const b = body(z.object({ answer: z.string().min(1).max(80) }), req); res.json(await s.guessEnigma(req.user!.id, id(req), b.answer)) }))
+  app.get('/api/game-sessions/:id/partner', authed, h(async (req, res) => res.json(await s.partnerSubmission(req.user!.id, id(req)))))
   app.post('/api/game-sessions/:id/submit', authed, h(async (req, res) => res.json(await s.submit(req.user!.id, id(req)))))
   app.get('/api/results/:dayId', authed, h(async (req, res) => { const d = await s.myDuo(req.user!.id); res.json(d ? (await s.resultFor(id(req, 'dayId'), d.id)) ?? null : null) }))
 
