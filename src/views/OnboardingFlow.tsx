@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useApp } from '../context/AppContext'
-import { updateUser } from '../services/authService'
+import { updateUser, updateUserQuiet } from '../services/authService'
 import { askNotif, canInstall, isIos, isStandalone, notifPermission, promptInstall } from '../services/miscServices'
 import { DISCOVERY, INTERESTS } from '../data/questions'
 import { PLANS } from '../config/rules'
@@ -22,9 +22,9 @@ export default function OnboardingFlow() {
   const [err, setErr] = useState<Record<string, string>>({})
   if (!user) return null
 
-  const to = (n: number) => { setStep(n); updateUser(user.id, { onboardingStep: n }) }
+  const to = (n: number) => { setStep(n); updateUserQuiet(user.id, { onboardingStep: n }) }
   const next = () => (step === 8 ? finish() : to(step + 1))
-  const finish = () => { updateUser(user.id, { onboardingDone: true, onboardingStep: 8 }); go('dashboard') }
+  const finish = async () => { try { await updateUser(user.id, { onboardingDone: true, onboardingStep: 8 }); go('dashboard') } catch (e) { toast('error', (e as Error).message) } }
   const validateInfo = () => {
     const er: Record<string, string> = {}
     if (!f.firstName.trim()) er.firstName = 'Votre prénom est requis.'
@@ -34,8 +34,7 @@ export default function OnboardingFlow() {
     if (!f.city.trim()) er.city = 'Votre localisation est requise.'
     setErr(er)
     if (Object.keys(er).length) return
-    updateUser(user.id, { ...f, firstName: f.firstName.trim(), city: f.city.trim() } as never)
-    next()
+    updateUser(user.id, { ...f, firstName: f.firstName.trim(), city: f.city.trim() } as never).then(next).catch((e) => toast('error', (e as Error).message))
   }
   const toggleInterest = (i: string) => setF((s) => ({ ...s, interests: s.interests.includes(i) ? s.interests.filter((x) => x !== i) : [...s.interests, i] }))
 
@@ -62,13 +61,13 @@ export default function OnboardingFlow() {
           </div>
         )}
 
-        {step === 2 && <div className="grid gap-2">{DISCOVERY.map((d) => <Button key={d} variant="secondary" className={user.discovery === d ? '!bg-lilac-200' : ''} onClick={() => { updateUser(user.id, { discovery: d }); to(3) }}>{d}</Button>)}</div>}
+        {step === 2 && <div className="grid gap-2">{DISCOVERY.map((d) => <Button key={d} variant="secondary" className={user.discovery === d ? '!bg-lilac-200' : ''} onClick={() => { updateUserQuiet(user.id, { discovery: d }); to(3) }}>{d}</Button>)}</div>}
 
         {step === 3 && (
           <div className="space-y-3">
             {(['games', 'duo', 'results', 'live'] as const).map((k) => (
               <label key={k} className="flex items-center justify-between rounded-2xl bg-white p-4 shadow-card"><span className="font-semibold">{{ games: 'Rappels des jeux', duo: 'Notifications du duo', results: 'Résultats et classements', live: 'Rappels du Live' }[k]}</span>
-                <input type="checkbox" className="h-5 w-5 accent-[#581c87]" checked={user.notif[k]} onChange={(e) => updateUser(user.id, { notif: { ...user.notif, [k]: e.target.checked } })} /></label>
+                <input type="checkbox" className="h-5 w-5 accent-[#581c87]" checked={user.notif[k]} onChange={(e) => updateUserQuiet(user.id, { notif: { ...user.notif, [k]: e.target.checked } })} /></label>
             ))}
             <Button className="w-full" onClick={async () => { const r = await askNotif(); toast(r === 'granted' ? 'success' : 'error', r === 'granted' ? 'Notifications activées.' : 'Notifications non autorisées par le navigateur.') }}>Autoriser les notifications ({notifPermission() === 'granted' ? 'activées' : 'à activer'})</Button>
           </div>

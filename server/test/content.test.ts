@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import request from 'supertest'
-import { makePool, migrate } from '../src/db/pool.js'
+import { makePool } from '../src/db/pool.js'
+import { resetDb, testAuth, TEST_DB } from './helpers.js'
 import { FakeClock } from '../src/engine/clock.js'
 import { createServices } from '../src/services.js'
 import { buildApp } from '../src/app.js'
@@ -56,11 +57,11 @@ describe('catalogue et saison', () => {
 })
 
 describe('semaine 1 de bout en bout (API)', () => {
-  const pool = makePool('postgres://bdl:bdl@localhost:5432/bdl_test')
+  const pool = makePool(TEST_DB), auth = testAuth(pool)
   const clock = new FakeClock(new Date('2026-12-06T19:30:00Z'))
-  const svc = createServices(pool, clock), app = buildApp(svc)
+  const svc = createServices(pool, clock, auth.verify), app = buildApp(svc)
   const api = (m: 'get' | 'post' | 'put', url: string, tok: string, b?: any) => (request(app) as any)[m](url).set('Authorization', `Bearer ${tok}`).send(b)
-  const mk = async (e: string) => { await svc.register(e, 'motdepasse1', e.split('@')[0]); return (await svc.login(e, 'motdepasse1')).token }
+  const mk = async (e: string) => (await auth.mk(e)).token
   const dayOf = async (slug: string) => (await pool.query(`SELECT d.id FROM competition_days d JOIN games g ON g.id=d.game_id WHERE g.slug=$1`, [slug])).rows[0].id as number
   async function duo(n: string) {
     const a = await mk(`${n}a@w.cm`), b = await mk(`${n}b@w.cm`)
@@ -68,7 +69,7 @@ describe('semaine 1 de bout en bout (API)', () => {
     await api('post', '/api/invitations/join', b, { code: d.code }); await api('post', `/api/couples/${d.id}/confirm`, a); return { a, b, d }
   }
   const start = async (tok: string, dayId: number) => (await api('post', '/api/game-sessions', tok, { dayId })).body
-  beforeAll(async () => { await pool.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public'); await migrate(pool); await seedWeek(pool, week, '2026-12-06') })
+  beforeAll(async () => { await resetDb(pool); await seedWeek(pool, week, '2026-12-06') })
   afterAll(() => pool.end())
 
   it('semaine programmée idempotente : 10 manches', async () => {

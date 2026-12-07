@@ -1,7 +1,7 @@
 export type DuoStatus = 'pending' | 'active' | 'suspended' | 'qualified' | 'standby' | 'ended'
 
 export interface User {
-  id: string; email: string; salt: string; hash: string
+  id: string; email: string; role?: 'user' | 'admin'
   firstName: string; birthDate: string; gender: '' | 'femme' | 'homme' | 'autre'; city: string
   avatar: string; bio: string; interests: string[]; discovery: string
   notif: { games: boolean; duo: boolean; results: boolean; live: boolean }
@@ -21,6 +21,11 @@ export interface Post { id: string; duoId: string; author: string; text: string;
 export interface Transaction { id: string; userId: string; planId: string; amount: number; operator: string; phone: string; status: 'failed'; reason: string; createdAt: number }
 export interface Qualification { weekId: string; closedAt: number; top: { duoId: string; name: string; score: number }[] }
 export interface DB {
+  /** false tant que la session Supabase n'a pas été vérifiée au démarrage. */
+  ready: boolean
+  /** true quand l'utilisateur arrive depuis le lien « mot de passe oublié » de l'email. */
+  recovery: boolean
+  /** Moi + mon/ma partenaire (profil limité). */
   users: User[]; sessionUserId: string | null; duos: Duo[]; attempts: Attempt[]; messages: Message[]; posts: Post[]
   transactions: Transaction[]; history: Qualification[]; registrations: Record<string, string[]>
 }

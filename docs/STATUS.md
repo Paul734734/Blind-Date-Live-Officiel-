@@ -7,7 +7,14 @@
 - Aucun jeu gratuit : tout compte dans les points des couples. Un jeu manqué vaut 0.
 - 13 semaines de programme ; une mécanique principale ne revient pas avant 4 semaines.
 
-## Terminé et testé (npm --prefix server test : 31 tests)
+## Migration Supabase (décembre 2026)
+- Comptes : Supabase Auth (email + mot de passe, Google, confirmation et réinitialisation par email). Profil créé automatiquement (`public.profiles`).
+- Base : `supabase/migrations/0001_bdl_schema.sql` (schéma complet + RLS + fonctions du duo) et `0002_storage_supabase.sql` (photos). Détails et mise en route : `docs/MIGRATION_SUPABASE.md`.
+- Frontend : profil, duo (créer/rejoindre/confirmer/quitter), chat, timeline, inscriptions aux événements, historique de paiement et photos passent par Supabase ; chat et duo en temps réel.
+- Serveur : plus de comptes ni de sessions maison ; il valide les jetons Supabase. Tests : 44 (serveur, dont 12 sur la migration/RLS) + 31 (interface).
+- Non repris : anciennes données de test (localStorage / ancienne table `users`).
+
+## Terminé et testé (moteur de jeu)
 - Comptes, duos, fenêtre de 24 h, participation asynchrone, validation unique, classement des couples, gel, Top 6, correction admin journalisée (voir v1).
 - Notation de la semaine 1 vérifiée à jeu parfait : A = 70, B = 30, jour = 100, vendredi = 150.
 - Nouveaux types de manche : validation mutuelle (réponse + validation du partenaire, anti copier-coller), question du jour, vrai/faux chronométré.
@@ -26,8 +33,8 @@
 - Semaines 2 à 13 : programme annoncé, questions à écrire.
 
 ## Non fait
-- Le branchement du frontend à l'API (le mode test calcule les points dans le navigateur) et le pari d'XP du mercredi (quitte ou double), qui demande le registre d'XP serveur.
+- Le branchement du jeu du frontend à l'API (le mode test calcule les points dans le navigateur ; classement et Mur des 10 encore en données locales de démonstration) et le pari d'XP du mercredi (quitte ou double), qui demande le registre d'XP serveur.
 - Les mentions d'horaire d'ouverture dans l'interface sont retirées pour la phase de test ; elles reviendront quand le contenu sera validé.
 - Notation des mécaniques des semaines 2 à 13 (Famille en Or, Réflexes, Bluff, Memory, etc.).
 - Tirage de la roue côté serveur, duel du soir entre couples, normalisation avancée.
-- Administration complète, import CSV, Mur des 10, remplaçants, messagerie, timeline, notifications, abonnements, paiements, OTP, Google, e-mail, push, stockage, documentation OpenAPI.
+- Administration complète, import CSV, remplaçants, notifications push, abonnements, paiements, OTP, suppression de compte, documentation OpenAPI.

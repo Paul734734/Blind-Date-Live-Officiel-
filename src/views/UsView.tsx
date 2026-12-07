@@ -10,7 +10,7 @@ import Img from '../components/ui/Img'
 import PhotoPicker from '../components/ui/PhotoPicker'
 
 export default function UsView() {
-  const { user, duo, partner, go } = useApp()
+  const { user, duo, partner, go, toast } = useApp()
   const db = useDb()
   if (!user) return null
   const links: [string, View, typeof ImageIcon][] = [['Timeline', 'timeline', ImageIcon], ['Mur des 10', 'wall', Crown], ['Paramètres', 'settings', Settings]]
@@ -31,10 +31,10 @@ export default function UsView() {
           <div className="mt-4 grid grid-cols-2 gap-3 text-left">
             {[user, partner].map((p, i) => p && <div key={i} className="flex items-center gap-2 rounded-2xl bg-white p-3"><Img src={p.avatar} alt={p.firstName} className="h-10 w-10 rounded-full object-cover" /><p className="min-w-0 text-xs"><b className="block truncate text-sm">{p.firstName}</b>{p.city}</p></div>)}
           </div>
-          <div className="mt-4"><PhotoPicker label="Changer la photo du duo" value={duo.photo} onChange={(photo) => updateDuo(duo.id, { photo })} round={false} /></div>
-          <div className="mt-3"><label className="text-xs font-semibold" htmlFor="dn">Nom du duo (facultatif)</label><input id="dn" defaultValue={duo.name} onBlur={(e) => updateDuo(duo.id, { name: e.target.value.trim() })} maxLength={30} className="mt-1 w-full rounded-full bg-white px-4 py-2 text-center text-sm outline-none" /></div>
+          <div className="mt-4"><PhotoPicker label="Changer la photo du duo" value={duo.photo} onChange={(photo) => updateDuo(duo.id, { photo }).catch((e) => toast('error', (e as Error).message))} round={false} /></div>
+          <div className="mt-3"><label className="text-xs font-semibold" htmlFor="dn">Nom du duo (facultatif)</label><input id="dn" defaultValue={duo.name} onBlur={(e) => e.target.value.trim() !== duo.name && updateDuo(duo.id, { name: e.target.value.trim() }).catch((x) => toast('error', (x as Error).message))} maxLength={30} className="mt-1 w-full rounded-full bg-white px-4 py-2 text-center text-sm outline-none" /></div>
           <div className="mt-4 space-y-1 rounded-2xl bg-white p-3 text-left text-xs"><b className="flex items-center gap-1 text-sm"><Clock className="h-4 w-4" />Historique</b>{[...duo.log].reverse().map((l, i) => <p key={i}>{new Date(l.at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })} · {l.text}</p>)}</div>
-          <Button variant="secondary" className="mt-4" icon={<LogOut className="h-4 w-4" />} onClick={() => window.confirm('Quitter ce duo ? L’historique est conservé.') && leaveDuo(user.id)}>Quitter le duo</Button>
+          <Button variant="secondary" className="mt-4" icon={<LogOut className="h-4 w-4" />} onClick={() => window.confirm('Quitter ce duo ? L’historique est conservé.') && leaveDuo().catch((e) => toast('error', (e as Error).message))}>Quitter le duo</Button>
         </section>
       )}
       <p className="flex items-center justify-center gap-1 text-xs text-brand-ink/50"><Users className="h-3 w-3" />Un seul duo actif par utilisateur.</p>

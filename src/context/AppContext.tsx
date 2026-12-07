@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, Re
 import { Duo, Toast as ToastT, User } from '../types'
 import { useDb, useOnline } from '../hooks/useDb'
 import { duoOf, partnerOf } from '../services/duoService'
+import { initAuth } from '../services/authService'
 
 export type View =
   | 'splash' | 'landing' | 'auth' | 'onboarding' | 'dashboard' | 'discover' | 'games' | 'ranking'
@@ -15,6 +16,10 @@ type Ctx = {
   query: string; setQuery: (q: string) => void
   liveOpen: boolean; setLiveOpen: (b: boolean) => void
   user: User | null; duo: Duo | null; partner: User | null; unread: number
+  /** Session Supabase vérifiée au démarrage. */
+  ready: boolean
+  /** Arrivée depuis le lien « mot de passe oublié ». */
+  recovery: boolean
 }
 const AppContext = createContext<Ctx | null>(null)
 
@@ -65,7 +70,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!online) toast('error', 'Connexion perdue. Vérifiez votre réseau.')
   }, [online, toast])
 
-  const value: Ctx = { view, go, toasts, toast, dismiss, query, setQuery, liveOpen, setLiveOpen, user, duo, partner, unread }
+  useEffect(() => { initAuth() }, [])
+  // Les écritures en arrière-plan (services) signalent leurs échecs par cet évènement.
+  useEffect(() => {
+    const onErr = (e: Event) => toast('error', (e as CustomEvent<string>).detail)
+    window.addEventListener('bdl-error', onErr)
+    return () => window.removeEventListener('bdl-error', onErr)
+  }, [toast])
+
+  const value: Ctx = { view, go, toasts, toast, dismiss, query, setQuery, liveOpen, setLiveOpen, user, duo, partner, unread, ready: db.ready, recovery: db.recovery }
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>
 }
 

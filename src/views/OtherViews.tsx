@@ -3,8 +3,7 @@ import { Check, Crown } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { useDb } from '../hooks/useDb'
 import { EVENTS, PLANS } from '../config/rules'
-import { logout, updateUser } from '../services/authService'
-import { wipe } from '../services/db'
+import { logout, updateUser, updateUserQuiet } from '../services/authService'
 import { askNotif, canInstall, createTransaction, isIos, isStandalone, notifPermission, promptInstall, toggleEvent } from '../services/miscServices'
 import Button from '../components/ui/Button'
 import Field from '../components/ui/Field'
@@ -12,7 +11,7 @@ import PhotoPicker from '../components/ui/PhotoPicker'
 import { INTERESTS } from '../data/questions'
 
 export function EventsView() {
-  const { user, query } = useApp()
+  const { user, query, toast } = useApp()
   const db = useDb()
   const q = query.trim().toLowerCase()
   const reg = db.registrations[user?.id ?? ''] ?? []
@@ -25,7 +24,7 @@ export function EventsView() {
           <div key={e.id} className="flex items-center gap-4 rounded-2xl bg-gradient-to-r from-pink-100 to-pink-200 p-4 shadow-card">
             <span className="text-4xl">🏆</span>
             <div className="flex-1"><b className="block">{e.title}</b><span className="text-sm text-brand-ink/70">{e.date}</span></div>
-            <Button variant={on ? 'success' : 'primary'} className="!px-4 !py-2" onClick={() => user && toggleEvent(user.id, e.id)}>{on ? 'Inscrit ✓' : 'Participer'}</Button>
+            <Button variant={on ? 'success' : 'primary'} className="!px-4 !py-2" onClick={() => user && toggleEvent(user.id, e.id).catch((x) => toast('error', (x as Error).message))}>{on ? 'Inscrit ✓' : 'Participer'}</Button>
           </div>
         )
       })}
@@ -45,7 +44,7 @@ export function SubscriptionView() {
   const pay = () => {
     if (!user || busy) return
     setBusy(true)
-    try { createTransaction(user.id, plan, op, phone); setErr(''); toast('error', 'Paiement non effectué : aucun prestataire configuré.') } catch (e) { setErr((e as Error).message) } finally { setBusy(false) }
+    createTransaction(user.id, plan, op, phone).then(() => { setErr(''); toast('error', 'Paiement non effectué : aucun prestataire configuré.') }).catch((e) => setErr((e as Error).message)).finally(() => setBusy(false))
   }
   return (
     <div className="mx-auto max-w-2xl space-y-4">
@@ -87,7 +86,7 @@ export function SettingsView() {
     setErr(er)
     if (Object.keys(er).length || saving) return
     setSaving(true)
-    try { updateUser(user.id, f as never); toast('success', 'Profil enregistré avec succès !') } catch (e) { toast('error', (e as Error).message) } finally { setSaving(false) }
+    updateUser(user.id, f as never).then(() => toast('success', 'Profil enregistré avec succès !')).catch((e) => toast('error', (e as Error).message)).finally(() => setSaving(false))
   }
   const tog = (i: string) => setF((s) => ({ ...s, interests: s.interests.includes(i) ? s.interests.filter((x) => x !== i) : [...s.interests, i] }))
   return (
@@ -105,15 +104,14 @@ export function SettingsView() {
       </div>
       <div className="space-y-2 rounded-3xl bg-white p-5 shadow-card">
         <b>Notifications</b>
-        {(['games', 'duo', 'results', 'live'] as const).map((k) => <label key={k} className="flex items-center justify-between text-sm"><span>{{ games: 'Rappels des jeux', duo: 'Notifications du duo', results: 'Résultats et classements', live: 'Rappels du Live' }[k]}</span><input type="checkbox" className="h-5 w-5 accent-[#581c87]" checked={user.notif[k]} onChange={(e) => updateUser(user.id, { notif: { ...user.notif, [k]: e.target.checked } })} /></label>)}
+        {(['games', 'duo', 'results', 'live'] as const).map((k) => <label key={k} className="flex items-center justify-between text-sm"><span>{{ games: 'Rappels des jeux', duo: 'Notifications du duo', results: 'Résultats et classements', live: 'Rappels du Live' }[k]}</span><input type="checkbox" className="h-5 w-5 accent-[#581c87]" checked={user.notif[k]} onChange={(e) => updateUserQuiet(user.id, { notif: { ...user.notif, [k]: e.target.checked } })} /></label>)}
         <Button variant="secondary" onClick={async () => { const r = await askNotif(); toast(r === 'granted' ? 'success' : 'error', r === 'granted' ? 'Notifications activées.' : 'Notifications refusées ou indisponibles.') }}>Autoriser dans le navigateur ({notifPermission() === 'granted' ? 'activé' : 'non activé'})</Button>
       </div>
       <div className="space-y-2 rounded-3xl bg-white p-5 text-sm shadow-card">
         <b>Application</b>
         {isStandalone() ? <p className="font-semibold text-green-700">Installée ✓</p> : canInstall() ? <Button onClick={() => promptInstall()}>Installer l’application</Button> : <p>{isIos() ? 'iPhone : dans Safari, Partager puis « Sur l’écran d’accueil ».' : 'Android : menu ⋮ de Chrome puis « Installer l’application ».'}</p>}
       </div>
-      <Button variant="secondary" className="w-full" onClick={() => { logout(); go('landing') }}>Se déconnecter</Button>
-      <Button className="w-full" onClick={() => window.confirm('Effacer toutes les données locales de cette démo ?') && (wipe(), go('landing'))}>Réinitialiser les données locales</Button>
+      <Button variant="secondary" className="w-full" onClick={() => { void logout(); go('landing') }}>Se déconnecter</Button>
     </div>
   )
 }

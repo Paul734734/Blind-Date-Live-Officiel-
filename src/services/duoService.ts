@@ -1,14 +1,7 @@
 import { DB, Duo, DuoStatus } from '../types'
-import { RULES } from '../config/rules'
-import { read, uid, write } from './db'
-
-const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-const genCode = (d: DB) => {
-  const used = new Set(d.duos.map((x) => x.code))
-  let c = ''
-  do { c = Array.from({ length: RULES.duoCodeLength }, () => ALPHA[Math.floor(Math.random() * ALPHA.length)]).join('') } while (used.has(c))
-  return c
-}
+import { read, write } from './db'
+import { supabase } from './supabase'
+import { check, loadDuo, toDuo, uploadIfData } from './sync'
 
 export const duoOf = (d: DB, userId: string) => d.duos.find((x) => x.status !== 'ended' && (x.ownerId === userId || x.partnerId === userId))
 export const requestOf = (d: DB, userId: string) => d.duos.find((x) => x.status === 'pending' && x.requestFrom === userId)
@@ -16,75 +9,40 @@ export const memberName = (d: DB, id: string | null) => d.users.find((u) => u.id
 export const partnerOf = (d: DB, duo: Duo, userId: string) => d.users.find((u) => u.id === (duo.ownerId === userId ? duo.partnerId : duo.ownerId))
 export const duoLabel = (d: DB, duo: Duo) => duo.name || `${memberName(d, duo.ownerId)} & ${duo.partnerId ? memberName(d, duo.partnerId) : '…'}`
 
-const log = (duo: Duo, text: string) => duo.log.push({ at: Date.now(), text })
+// Toute la logique (un seul duo par personne, expiration du code, confirmation…) vit dans les
+// fonctions SQL de supabase/migrations/0001 : le client ne peut pas la contourner.
+const rpc = async (fn: string, args?: Record<string, unknown>) => { check(await supabase.rpc(fn, args)); await loadDuo() }
 
-export function createDuo(userId: string) {
-  const d = read()
-  if (duoOf(d, userId)) throw new Error('Vous appartenez déjà à un duo actif.')
-  if (requestOf(d, userId)) throw new Error('Vous avez déjà une demande en cours.')
-  write((db) => {
-    const duo: Duo = { id: uid(), code: genCode(db), codeExpiresAt: Date.now() + RULES.duoCodeTtlHours * 3600000, ownerId: userId, partnerId: null, requestFrom: null, status: 'pending', name: '', photo: '', createdAt: Date.now(), activatedAt: null, endedAt: null, log: [] }
-    log(duo, 'Duo créé')
-    db.duos.push(duo)
-  })
-}
+export const createDuo = () => rpc('create_duo')
+export const requestJoin = (_userId: string, code: string) => rpc('request_join', { p_code: code.trim() })
+export const respondRequest = (_ownerId: string, accept: boolean) => rpc('respond_request', { p_accept: accept })
+export const cancelRequest = () => rpc('cancel_request')
+export const renewCode = () => rpc('renew_code')
+export const leaveDuo = () => rpc('leave_duo')
 
-export function lookupCode(code: string) {
-  const d = read()
+/** Aperçu avant de rejoindre : prénom du créateur du duo. */
+export async function lookupCode(code: string): Promise<{ ownerName: string }> {
   const c = code.trim().toUpperCase()
-  if (c.length !== RULES.duoCodeLength) throw new Error(`Le code contient ${RULES.duoCodeLength} caractères.`)
-  const duo = d.duos.find((x) => x.code === c && x.status === 'pending')
-  if (!duo) throw new Error('Code invalide ou déjà utilisé.')
-  if (duo.codeExpiresAt < Date.now()) throw new Error('Ce code a expiré. Demandez-en un nouveau à votre partenaire.')
-  return { duo, owner: d.users.find((u) => u.id === duo.ownerId) }
+  if (c.length !== 6) throw new Error('Le code contient 6 caractères.')
+  return { ownerName: check(await supabase.rpc('lookup_duo_code', { p_code: c })) as string }
 }
 
-export function requestJoin(userId: string, code: string) {
-  const d = read()
-  if (duoOf(d, userId)) throw new Error('Vous appartenez déjà à un duo actif.')
-  const { duo } = lookupCode(code)
-  if (duo.ownerId === userId) throw new Error('Ce code est le vôtre : partagez-le avec votre partenaire.')
-  if (duo.requestFrom) throw new Error('Une demande est déjà en attente pour ce duo.')
-  write((db) => {
-    const t = db.duos.find((x) => x.id === duo.id)
-    if (t) { t.requestFrom = userId; log(t, 'Demande d’association reçue') }
-  })
-}
-
-export function respondRequest(ownerId: string, accept: boolean) {
-  write((db) => {
-    const t = db.duos.find((x) => x.ownerId === ownerId && x.status === 'pending' && x.requestFrom)
-    if (!t) return
-    if (accept && !duoOf(db, t.requestFrom as string)) {
-      t.partnerId = t.requestFrom
-      t.status = 'active'
-      t.activatedAt = Date.now()
-      log(t, 'Duo confirmé par les deux partenaires')
-    } else log(t, 'Demande refusée')
-    t.requestFrom = null
-  })
-}
-
-export function cancelRequest(userId: string) {
-  write((db) => { const t = requestOf(db, userId); if (t) t.requestFrom = null })
-}
-
-export function renewCode(ownerId: string) {
-  write((db) => {
-    const t = db.duos.find((x) => x.ownerId === ownerId && x.status === 'pending')
-    if (t) { t.code = genCode(db); t.codeExpiresAt = Date.now() + RULES.duoCodeTtlHours * 3600000; log(t, 'Nouveau code généré') }
-  })
-}
-
-export function leaveDuo(userId: string) {
-  write((db) => {
-    const t = duoOf(db, userId)
-    if (t) { t.status = 'ended'; t.endedAt = Date.now(); t.requestFrom = null; log(t, 'Duo quitté') }
-  })
-}
-
-export function updateDuo(id: string, patch: Partial<Duo>) {
-  write((db) => { const t = db.duos.find((x) => x.id === id); if (t) Object.assign(t, patch) })
+/** Nom / photo du duo (modifiables par les deux partenaires). */
+export async function updateDuo(id: string, patch: Partial<Pick<Duo, 'name' | 'photo'>>) {
+  const before = read().duos.find((x) => x.id === id)
+  write((d) => { const t = d.duos.find((x) => x.id === id); if (t) Object.assign(t, patch) })
+  try {
+    const row: Record<string, string> = {}
+    if (patch.name !== undefined) row.name = patch.name
+    if (patch.photo !== undefined) row.photo_url = (await uploadIfData(read().sessionUserId as string, patch.photo)) ?? ''
+    const { data, error } = await supabase.from('duos').update(row).eq('id', Number(id)).select('*').single()
+    if (error || !data) throw new Error(error?.message ?? 'Modification refusée.')
+    const fresh = toDuo(data)
+    write((d) => { const t = d.duos.find((x) => x.id === id); if (t) { t.name = fresh.name; t.photo = fresh.photo } })
+  } catch (e) {
+    if (before) write((d) => { const t = d.duos.find((x) => x.id === id); if (t) Object.assign(t, before) })
+    throw e
+  }
 }
 
 export const STATUS_LABEL: Record<DuoStatus, string> = { pending: 'En attente', active: 'Actif', suspended: 'Suspendu', qualified: 'Qualifié', standby: 'Stand-by', ended: 'Terminé' }

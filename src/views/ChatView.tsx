@@ -17,7 +17,7 @@ export default function ChatView() {
   useEffect(() => { end.current?.scrollIntoView({ block: 'nearest' }) }, [msgs.length])
   if (!user) return null
   if (!duo || !partner) return <div className="mx-auto max-w-md space-y-3 rounded-3xl bg-white p-6 text-center shadow-card"><p>La messagerie est réservée aux deux partenaires d’un duo confirmé.</p><Button onClick={() => go('us')}>Gérer mon duo</Button></div>
-  const send = () => { try { sendMessage(duo.id, user.id, text, photo || undefined); setText(''); setPhoto('') } catch (e) { toast('error', (e as Error).message) } }
+  const send = async () => { const t = text, p = photo; setText(''); setPhoto(''); try { await sendMessage(duo.id, user.id, t, p || undefined) } catch (e) { setText(t); setPhoto(p); toast('error', (e as Error).message) } }
   let day = ''
   return (
     <div className="mx-auto flex h-[calc(100vh-14rem)] max-w-xl flex-col rounded-3xl bg-white p-3 shadow-card md:h-[70vh]">

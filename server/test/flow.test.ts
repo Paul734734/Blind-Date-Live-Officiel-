@@ -1,15 +1,17 @@
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
 import request from 'supertest'
-import { makePool, migrate } from '../src/db/pool.js'
+import { makePool } from '../src/db/pool.js'
+import { resetDb, testAuth, TEST_DB } from './helpers.js'
 import { FakeClock } from '../src/engine/clock.js'
 import { createServices } from '../src/services.js'
 import { buildApp } from '../src/app.js'
 
-const pool = makePool('postgres://bdl:bdl@localhost:5432/bdl_test')
+const pool = makePool(TEST_DB)
+const auth = testAuth(pool)
 const clock = new FakeClock(new Date('2026-12-07T19:00:00Z')) // lundi 19h
-const svc = createServices(pool, clock); const app = buildApp(svc)
+const svc = createServices(pool, clock, auth.verify); const app = buildApp(svc)
 let adminTok = '', gameId = 0, dayId = 0
-const mk = async (email: string) => { await svc.register(email, 'motdepasse1', email.split('@')[0]); return (await svc.login(email, 'motdepasse1')).token }
+const mk = async (email: string) => (await auth.mk(email)).token
 const api = (m: 'get' | 'post' | 'put', url: string, tok: string, b?: any) => (request(app) as any)[m](url).set('Authorization', `Bearer ${tok}`).send(b)
 
 async function makeDuo(n: string) {
@@ -20,8 +22,8 @@ async function makeDuo(n: string) {
   return { a, b, duo }
 }
 beforeAll(async () => {
-  await pool.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public'); await migrate(pool)
-  await svc.register('admin@x.cm', 'motdepasse1', 'Admin', 'admin'); adminTok = (await svc.login('admin@x.cm', 'motdepasse1')).token
+  await resetDb(pool)
+  adminTok = (await auth.mk('admin@x.cm', 'admin')).token
   gameId = (await pool.query(`INSERT INTO games(slug,type,name,config) VALUES('dilemma','dilemma','Dilemme','{}') RETURNING id`)).rows[0].id
   for (const i of [1, 2]) await pool.query(`INSERT INTO game_questions(game_id,payload) VALUES($1,$2)`, [gameId, { text: `Dilemme ${i}`, options: ['A', 'B'] }])
 })
@@ -29,14 +31,13 @@ afterAll(() => pool.end())
 const publish = async (mod: string, week = 'W50', opens = '2026-12-07T20:00:00Z') =>
   (await api('post', '/api/admin/days', adminTok, { gameId, weekId: week, modifier: mod, opensAt: opens })).body.id as number
 
-describe('auth', () => {
-  it('inscription, doublon, connexion, mauvais mot de passe, admin protégé', async () => {
-    await svc.register('u@x.cm', 'motdepasse1', 'U')
-    await expect(svc.register('u@x.cm', 'motdepasse1', 'U')).rejects.toThrow('déjà')
-    await expect(svc.login('u@x.cm', 'faux')).rejects.toThrow('invalides')
-    const t = (await svc.login('u@x.cm', 'motdepasse1')).token
+describe('auth (jetons Supabase)', () => {
+  it('jeton inconnu refusé, utilisateur normal sans accès admin, jeton valide → profil', async () => {
+    const t = await mk('u@x.cm')
     expect((await api('post', '/api/admin/days', t, {})).status).toBe(403)
+    expect((await api('get', '/api/me', t)).body).toMatchObject({ email: 'u@x.cm', role: 'user', first_name: 'u' })
     expect((await request(app).get('/api/couples/me')).status).toBe(401)
+    expect((await api('get', '/api/me', 'jeton-bidon')).status).toBe(401)
   })
 })
 describe('duo + fenêtre de 24 h + scoring serveur', () => {

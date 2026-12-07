@@ -11,8 +11,7 @@ export const RULES = {
   pointsPerCorrect: 100,
   duoScore: (memberScores: number[]) => memberScores.reduce((a, b) => a + b, 0),
   nextLiveAt: (import.meta.env.VITE_NEXT_LIVE_AT as string | undefined) || '',
-  tiktokUrl: (import.meta.env.VITE_TIKTOK_URL as string | undefined) || '',
-  googleClientId: (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) || ''
+  tiktokUrl: (import.meta.env.VITE_TIKTOK_URL as string | undefined) || ''
 }
 
 export const ANNUAL_DISCOUNT = 0.3

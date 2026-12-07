@@ -2,13 +2,7 @@ import express, { NextFunction, Request, Response } from 'express'
 import { z } from 'zod'
 import { HttpError, Services } from './services.js'
 
-declare global { namespace Express { interface Request { user?: { id: number; role: string; first_name: string } } } }
-const attempts = new Map<string, { n: number; t: number }>()
-const limit = (max: number, windowMs: number) => (req: Request, _r: Response, next: NextFunction) => {
-  const k = req.ip + req.path, now = Date.now(), e = attempts.get(k)
-  if (!e || now - e.t > windowMs) attempts.set(k, { n: 1, t: now }); else if (++e.n > max) return next(new HttpError(429, 'Trop de tentatives'))
-  next()
-}
+declare global { namespace Express { interface Request { user?: { id: string; role: string; first_name: string } } } }
 export function buildApp(s: Services) {
   const app = express(); app.use(express.json({ limit: '100kb' }))
   const h = (fn: (req: Request, res: Response) => Promise<any>) => (req: Request, res: Response, next: NextFunction) => fn(req, res).catch(next)
@@ -23,12 +17,8 @@ export function buildApp(s: Services) {
   const body = <T extends z.ZodTypeAny>(sch: T, req: Request): z.infer<T> => { const r = sch.safeParse(req.body); if (!r.success) throw new HttpError(400, r.error.issues[0].message); return r.data }
   const id = (req: Request, k = 'id') => { const n = Number(req.params[k]); if (!Number.isInteger(n)) throw new HttpError(400, 'Identifiant invalide'); return n }
 
-  app.post('/api/auth/register', limit(20, 60_000), h(async (req, res) => {
-    const b = body(z.object({ email: z.string().email(), password: z.string().min(8), firstName: z.string().min(1).max(40) }), req)
-    res.status(201).json(await s.register(b.email, b.password, b.firstName)) }))
-  app.post('/api/auth/login', limit(10, 60_000), h(async (req, res) => {
-    const b = body(z.object({ email: z.string(), password: z.string() }), req); res.json(await s.login(b.email, b.password)) }))
-  app.post('/api/auth/logout', authed, h(async (req, res) => { await s.logout(req.headers.authorization!.replace('Bearer ', '')); res.status(204).end() }))
+  // Inscription, connexion, Google, mot de passe oublié : gérés par Supabase Auth (le front appelle Supabase directement).
+  app.get('/api/me', authed, h(async (req, res) => res.json(req.user)))
 
   app.post('/api/couples', authed, h(async (req, res) => { const b = body(z.object({ name: z.string().min(1).max(60) }), req); res.status(201).json(await s.createDuo(req.user!.id, b.name)) }))
   app.get('/api/couples/me', authed, h(async (req, res) => res.json((await s.myDuo(req.user!.id)) ?? null)))

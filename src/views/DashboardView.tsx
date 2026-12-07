@@ -20,7 +20,7 @@ const cards: Card[] = [
 const hostMask = 'linear-gradient(to right, transparent 0%, black 28%, black 100%)'
 
 export default function DashboardView() {
-  const { go, setLiveOpen, query, user, duo } = useApp()
+  const { go, setLiveOpen, query, user, duo, toast } = useApp()
   const db = useDb()
   const now = useNow()
   const q = query.trim().toLowerCase()
@@ -90,7 +90,7 @@ export default function DashboardView() {
                 <motion.div key={e.id} variants={item} className="flex items-center gap-4 rounded-2xl bg-gradient-to-r from-pink-100 to-pink-200 p-4 shadow-card">
                   <span className="text-4xl">🏆</span>
                   <div className="flex-1"><b className="block">{e.title}</b><span className="text-sm text-brand-ink/70">{e.date}</span></div>
-                  <Button variant={on ? 'success' : 'primary'} className="!px-4 !py-2" onClick={() => user && toggleEvent(user.id, e.id)}>{on ? 'Inscrit ✓' : 'Participer'}</Button>
+                  <Button variant={on ? 'success' : 'primary'} className="!px-4 !py-2" onClick={() => user && toggleEvent(user.id, e.id).catch((x) => toast('error', (x as Error).message))}>{on ? 'Inscrit ✓' : 'Participer'}</Button>
                 </motion.div>
               )
             })}

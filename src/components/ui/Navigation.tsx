@@ -120,7 +120,7 @@ function Header() {
           </div>
         )}
       </div>
-      <button aria-label="Se déconnecter" title="Se déconnecter" onClick={() => { logout(); go('landing') }} className="rounded-full bg-white/70 p-2 text-brand-ink/50 hover:text-brand"><LogOut className="h-4 w-4" /></button>
+      <button aria-label="Se déconnecter" title="Se déconnecter" onClick={() => { void logout(); go('landing') }} className="rounded-full bg-white/70 p-2 text-brand-ink/50 hover:text-brand"><LogOut className="h-4 w-4" /></button>
       <Img src={user?.avatar} alt="Mon profil" className="h-10 w-10 rounded-full object-cover object-top ring-2 ring-white" />
     </header>
   )

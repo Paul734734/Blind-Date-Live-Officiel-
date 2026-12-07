@@ -38,9 +38,11 @@ function Reminders() {
 }
 
 function Router() {
-  const { view, user, liveOpen } = useApp()
+  const { view, user, liveOpen, ready, recovery } = useApp()
   let screen: string = view
-  if (!PUBLIC.includes(view)) {
+  if (recovery && user) screen = 'auth' // lien « mot de passe oublié » : choisir un nouveau mot de passe
+  else if (!ready && !PUBLIC.includes(view)) screen = 'loading'
+  else if (!PUBLIC.includes(view)) {
     if (!user) screen = 'auth'
     else if (!user.onboardingDone) screen = 'onboarding'
     else screen = 'app'
@@ -49,6 +51,7 @@ function Router() {
   return (
     <AnimatePresence mode="wait">
       <PageTransition key={screen === 'app' ? 'app' : screen} soft>
+        {screen === 'loading' && <div role="status" className="grid min-h-screen place-items-center text-sm font-semibold text-brand">Chargement…</div>}
         {screen === 'splash' && <SplashScreen />}
         {screen === 'landing' && <LandingPage />}
         {screen === 'auth' && <AuthScreen />}

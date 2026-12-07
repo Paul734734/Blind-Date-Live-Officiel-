@@ -1,4 +1,4 @@
-const CACHE = 'bdl-v1'
+const CACHE = 'bdl-v2'
 const CORE = ['/', '/index.html', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png']
 
 self.addEventListener('install', (event) => {
@@ -17,6 +17,13 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request
   if (req.method !== 'GET' || !req.url.startsWith('http')) return
+  // Jamais de cache pour Supabase (API, auth, stockage) ni pour tout autre domaine : données toujours fraîches.
+  if (new URL(req.url).origin !== self.location.origin) return
+  // Pages : réseau d'abord (retour OAuth `?code=`, nouvelles versions), cache en secours hors-ligne.
+  if (req.mode === 'navigate') {
+    event.respondWith(fetch(req).catch(() => caches.match('/index.html')))
+    return
+  }
   event.respondWith(
     caches.match(req).then((hit) => {
       if (hit) return hit

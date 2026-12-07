@@ -2,65 +2,53 @@
 
 Ce guide explique comment décompresser le projet, démarrer la base de données, lancer les tests du backend, démarrer l'API puis tester le frontend avec un duo.
 
+> **Depuis la migration, les comptes et les données sont dans Supabase.** Pour lancer l'application complète (connexion email + Google, duos, chat), suivez d'abord `docs/MIGRATION_SUPABASE.md`. Ce guide couvre les tests locaux sans Supabase et le lancement de l'interface.
+
 ## 1. Décompresser le projet
 
 ```bash
 cd ~/Téléchargements        # ou ~/Downloads selon ta langue
-sudo apt install -y unzip
-unzip blind-date-live-backend-v1.zip -d ~/
+unzip blind-date-live-supabase.zip -d ~/
 cd ~/blind-date-live
+npm install && npm --prefix server install
 ```
 
-## 2. Installer et démarrer PostgreSQL, puis créer les bases
+## 2. PostgreSQL local (uniquement pour les tests du backend)
 
 ```bash
 sudo apt install -y postgresql
 sudo service postgresql start
 sudo -u postgres psql -c "CREATE USER bdl WITH PASSWORD 'bdl' SUPERUSER;" \
-  -c "CREATE DATABASE bdl OWNER bdl;" \
   -c "CREATE DATABASE bdl_test OWNER bdl;"
 ```
 
-Si PostgreSQL est déjà installé, ne refais que la création de l'utilisateur et des bases. Si une base existe déjà, l'erreur « already exists » est sans gravité.
-
-## 3. Lancer les tests du backend (31 tests)
+## 3. Lancer les tests
 
 ```bash
-cd ~/blind-date-live/server
-npm install
-npm test
+npm test                    # interface : 31 tests, aucune base nécessaire
+npm --prefix server test    # backend + migration SQL : 44 tests, base bdl_test
 ```
 
-Les tests utilisent uniquement la base `bdl_test` et la réinitialisent à chaque exécution. Ils ne touchent pas à la base `bdl`. Résultat attendu : `31 passed`.
+Les tests serveur réinitialisent `bdl_test` à chaque exécution (schéma `public` et faux schéma `auth`) et exécutent la vraie migration `supabase/migrations/0001_bdl_schema.sql`.
 
-## 4. Démarrer l'API
+## 4. API du moteur de jeu et contenu de la semaine 1
+
+Avec `.env` rempli (voir `docs/MIGRATION_SUPABASE.md`) :
 
 ```bash
-cd ~/blind-date-live/server
-npm start
+npm --prefix server run seed -- 2026-12-13   # programme les 10 manches (un dimanche, ouverture 20 h heure du Cameroun)
+npm --prefix server start                    # API sur http://localhost:3001
 ```
 
-L'API écoute sur `http://localhost:3001` et crée les tables automatiquement au démarrage. Laisse ce terminal ouvert.
+Le contenu à relire est dans `docs/SEMAINE_1_A_RELIRE.md`. `seed` peut être relancé sans doublons.
 
-## 4 bis. Charger la semaine 1 de jeux
+## 5. Test rapide de l'API
 
-Dans un autre terminal, donne le dimanche qui précède la semaine (le jeu du lundi s'ouvre ce dimanche à 20 h, heure du Cameroun) :
+L'API attend un jeton de connexion Supabase (celui d'un utilisateur connecté) :
 
 ```bash
-cd ~/blind-date-live/server
-npm run seed -- 2026-12-06
+curl localhost:3001/api/me -H "Authorization: Bearer <access_token>"
 ```
-
-La commande programme les 10 manches (5 jours × 2) et peut être relancée sans doublons. Le contenu à relire est dans `docs/SEMAINE_1_A_RELIRE.md`.
-
-## 5. Test rapide de l'API (dans un autre terminal)
-
-```bash
-curl -X POST localhost:3001/api/auth/register -H "Content-Type: application/json" \
-  -d '{"email":"paul@test.cm","password":"motdepasse1","firstName":"Paul"}'
-```
-
-Réponse attendue : un objet JSON avec `id`, `email`, `first_name` et `role`.
 
 ## 6. Lancer le frontend
 
@@ -80,28 +68,24 @@ npm run dev
 
 Ouvre ensuite l'adresse affichée dans le terminal, en général `http://localhost:5173`.
 
-> Pour l'instant, le frontend n'est pas encore connecté à l'API : il enregistre ses données dans le navigateur (localStorage). Les comptes et les duos créés dans le frontend n'existent donc pas dans la base PostgreSQL.
+> Le frontend utilise Supabase pour les comptes, le duo, le chat et la timeline. Le « Défi du jour » reste en mode test : il n'est pas encore branché à l'API de jeu (ses scores restent dans le navigateur).
 
 ## 7. Tester un duo dans le frontend
 
-La page **Défis** exige un duo actif. Un duo devient actif quand un deuxième compte rejoint le code et que le créateur accepte la demande.
+La page **Défis** exige un duo actif.
 
-**Important :** garde les deux comptes dans le même navigateur et le même profil. Une fenêtre privée ou un autre profil Chrome a un stockage séparé et ne trouvera pas le code.
-
-1. Dans ton Chrome, clique sur l'icône de déconnexion (à côté de la cloche).
-2. Crée un deuxième compte, par exemple `partenaire@test.cm`, et passe l'onboarding.
-3. Va dans **Profil → Espace Nous** (ou « Gérer mon duo »), choisis de rejoindre un duo et saisis le code à 6 caractères affiché sur le premier compte (par exemple `Z5B3RS`). Si le code a expiré (validité 48 h), clique sur **Nouveau code** depuis le premier compte.
-4. Déconnecte-toi, puis reconnecte-toi avec ton premier compte.
-5. Tu verras la demande d'association : accepte-la. Le duo devient actif et la page **Défis** s'ouvre.
-6. Pour jouer en tant que partenaire, déconnecte-toi et reconnecte-toi sur le deuxième compte.
-
-Chaque compte joue une fois par fenêtre de 24 h (ouverture à 20 h). Pour que le duo ait un résultat, les deux comptes doivent donc valider leur participation, chacun leur tour.
+1. Crée un compte (email ou Google) et termine l'onboarding.
+2. **Profil → Espace Nous** → « Créer mon duo » : un code à 6 caractères s'affiche (valable 48 h).
+3. Sur un **autre navigateur ou appareil** (un vrai second compte, c'est désormais possible), crée un deuxième compte, va dans Espace Nous → saisis le code → « Vérifier le code » → « Envoyer la demande ».
+4. Le premier compte voit la demande apparaître (temps réel) : « Accepter ». Le duo devient actif, le chat et la timeline s'ouvrent.
 
 ## Dépannage
 
 | Problème | Solution |
 |---|---|
-| `ECONNREFUSED 127.0.0.1:5432` | PostgreSQL est arrêté : `sudo service postgresql start` |
+| « Supabase n'est pas configuré » sur l'écran de connexion | Renseigne `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans `.env`, puis relance `npm run dev` |
+| Retour de Google sans connexion | Vérifie les *Redirect URLs* (Supabase → Authentication → URL Configuration) et l'URI de redirection côté Google Cloud |
+| « Confirmez d'abord votre adresse email » | Clique sur le lien reçu ; sinon vérifie le dossier spam et le SMTP |
+| `ECONNREFUSED 127.0.0.1:5432` aux tests serveur | PostgreSQL local arrêté : `sudo service postgresql start` |
 | `npm: command not found` | Installer Node 20 ou plus récent |
-| Le code de duo est refusé | Vérifie que tu es dans le même navigateur et le même profil, et que le code n'a pas expiré |
-| Les tests échouent à la connexion | Vérifie que les bases `bdl` et `bdl_test` existent (étape 2) |
+| Le code de duo est refusé | Code expiré (48 h) ou déjà utilisé : « Nouveau code » depuis le compte créateur |
